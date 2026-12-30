@@ -8,6 +8,9 @@ permissions:
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
+env:
+  # Every group except the large PyTorch ones. Tests that need those must skip without them.
+  UV_EXTRAS: --extra api --extra data --extra eval
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -17,7 +20,28 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
-      - run: uv sync --locked
+      - run: uv sync --locked $UV_EXTRAS
       - run: make lint
       - run: make test
       - run: make check-contracts
+
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - name: Engine with mock retrieval
+        if: hashFiles('data/samples/passages.jsonl') != ''
+        run: make demo-check-local
+      - name: Demo in Docker
+        if: hashFiles('docker-compose.yml') != ''
+        run: |
+          docker compose up --build --detach --wait --wait-timeout 300
+          make demo-check
+      - name: Docker logs
+        if: failure() && hashFiles('docker-compose.yml') != ''
+        run: docker compose logs --tail 100

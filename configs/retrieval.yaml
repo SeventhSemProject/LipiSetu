@@ -1,0 +1,11 @@
+# Retrieval settings. Starting values from CLAUDE.md; Shova owns the final ones.
+bm25:
+  analyzers: [raw, stem, char4]
+  default: raw
+dense:
+  model: intfloat/multilingual-e5-small
+  query_prefix: "query: "
+  passage_prefix: "passage: "
+fusion:
+  rrf_k: 60
+  depth: 100   # passages taken from each retriever before fusion

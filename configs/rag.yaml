@@ -1,0 +1,4 @@
+# Answer generation. Starting values from CLAUDE.md; Shova owns the final ones.
+generator: null        # chosen after the bake-off on 9 January; null = extractive answers
+top_k: 5
+timeout_seconds: 15    # after this, use the extractive answer
