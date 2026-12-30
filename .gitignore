@@ -1,0 +1,18 @@
+# Secrets
+.env
+
+# Data and models (only samples are committed)
+data/*
+!data/samples/
+models/
+*.ckpt
+
+# Environments and caches
+.venv/
+node_modules/
+__pycache__/
+
+# Media
+briefings/**/*.mp4
+briefings/**/*.wav
+*.wav
