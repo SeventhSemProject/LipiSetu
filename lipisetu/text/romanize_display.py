@@ -53,6 +53,11 @@ _READABLE = (
 _LONG_VOWELS = {"A": "aa", "I": "ii", "U": "uu"}
 
 
+def _is_loan_end(cluster: str) -> bool:
+    """स्ट, न्ट and similar at the end of English words have no vowel (एभरेस्ट, कोर्ट)."""
+    return cluster[0] in "सनणरलफ" and cluster[1:] == VIRAMA + "ट"
+
+
 def _drop_silent_schwas(word: str) -> str:
     """Add a virama wherever the unwritten vowel is not spoken."""
     syllables = list(_SYLLABLE.finditer(word))
@@ -73,7 +78,10 @@ def _drop_silent_schwas(word: str) -> str:
         if (
             not has_schwa(i)
             or syllables[i]["mark"]
-            or VIRAMA in syllables[i]["onset"]
+            or (
+                VIRAMA in syllables[i]["onset"]
+                and not (i == last and _is_loan_end(syllables[i][0]))
+            )
             or not spoken(i - 1)
             or re.search("[ंः]", syllables[i - 1]["mark"] or "")
         ):

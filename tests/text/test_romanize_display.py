@@ -39,6 +39,8 @@ COMMON_WORDS = {
     "गर्\u200dयो": "garyo",
     "भएको": "bhaeko",
     "र": "ra",
+    "कोर्ट": "kort",
+    "स्पष्ट": "spashta",
     "गर्दछ": "gardachha",
     "राष्ट्रिय": "rashtriya",
     "पूर्व": "purva",

@@ -16,7 +16,7 @@ dependencies = [
 
 [project.optional-dependencies]
 api = ["fastapi>=0.115", "uvicorn[standard]>=0.30"]
-data = ["datasets>=3", "mwparserfromhell>=0.6", "praw>=7", "uroman>=1.3"]
+data = ["mwparserfromhell>=0.6", "praw>=7", "pyarrow>=17", "uroman>=1.3"]
 dense = ["faiss-cpu>=1.9", "sentence-transformers>=5", "torch>=2.6"]
 eval = ["ranx>=0.3.20"]
 train = ["accelerate>=1", "datasets>=3", "scikit-learn>=1.5", "wordfreq>=3.1"]
