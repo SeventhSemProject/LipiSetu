@@ -1,0 +1,15 @@
+{
+  "train_words": {
+    "nepali": 24271,
+    "english": 17453
+  },
+  "test_words": {
+    "nepali": 2079,
+    "english": 1940
+  },
+  "accuracy_nepali": 0.9346,
+  "accuracy_english": 0.9629,
+  "accuracy_english_common_words": 0.9785,
+  "note": "Single words, no context. Test words are not in the training data, and words from function_words.tsv are not counted.",
+  "balanced_accuracy": 0.9487
+}

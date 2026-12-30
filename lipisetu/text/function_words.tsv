@@ -1,0 +1,64 @@
+# Common Nepali grammar words: Devanagari, then the usual Roman spellings (space separated).
+# Written by hand from general knowledge of Nepali, not from any query data.
+# Left out on purpose: spellings that are common English words (the, man, to, so, he, bat).
+# When one spelling has several Devanagari forms, the earlier line is tried first.
+छ	cha chha xa
+छन्	chan chhan xan
+छैन	chaina chhaina xaina
+छैनन्	chainan chhainan xainan
+थियो	thiyo thyo
+थिए	thie thiye
+थिएन	thiena thiyena
+हो	ho
+होइन	hoina haina
+हुन्	hun
+हुन्छ	huncha hunchha hunxa
+हुँदैन	hudaina hundaina
+हुने	hune
+भयो	bhayo vayo
+भएको	bhaeko bhayeko vayeko vaeko
+भन्ने	bhanne vanne
+गर्ने	garne
+गर्छ	garcha garchha garxa
+पर्छ	parcha parchha parxa
+के	ke k
+को	ko
+का	kaa
+की	kee
+कुन	kun
+कति	kati
+कहाँ	kaha kahaa kahan
+कहिले	kahile
+कसरी	kasari
+कसले	kasle
+किन	kina
+कस्तो	kasto
+मा	ma maa
+म	ma
+ले	le
+लाई	lai laai
+बाट	bata baata
+सँग	sanga
+देखि	dekhi
+सम्म	samma
+लागि	lagi laagi
+र	ra
+पनि	pani
+नै	nai
+त	ta
+यो	yo
+त्यो	tyo
+यस	yas
+यी	yi
+ती	ti
+मेरो	mero
+तिमी	timi
+तपाईं	tapai tapaai
+हामी	hami haami
+उनी	uni
+सबै	sabai
+सबैभन्दा	sabaibhanda sabaivanda
+भन्दा	bhanda vanda
+कुनै	kunai
+धेरै	dherai
+हरू	haru
