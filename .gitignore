@@ -1,9 +1,11 @@
 # Secrets
 .env
 
-# Data and models (only samples are committed)
+# Data and models (samples, benchmark and lexicon are committed)
 data/*
 !data/samples/
+!data/benchmark/
+!data/lexicon/
 models/
 *.ckpt
 
