@@ -23,7 +23,8 @@ with word counts from our passages, and use a fixed list for common grammar word
 |---|---|
 | Original IndicXlit checkpoint | Needs `fairseq` |
 | `Sagar32/LipiMix` | On Hugging Face, but with no model card or licence, and 1.2 to 3.6 GB per file |
-| NepaliXlit | No model found on Hugging Face under that name on 30 December 2026 |
+| NepaliXlit | No model found on Hugging Face under that name, and no licence in its [GitHub repo](https://github.com/Supriya090/NepaliXlit) (checked by Barosh, issue 10) |
+| `nirdeshacharya/nepali-translit-0.5b` | Suggested in issue 10. Not tested; its reported score comes from messages written by a language model |
 
 **Consequences**
 - The conversion is by a third party. It has **not** been compared with the original
@@ -31,4 +32,7 @@ with word counts from our passages, and use a fixed list for common grammar word
 - The model reads one word at a time and does not see the sentence. We keep the top 3
   spellings per word, so BM25 can match any of them.
 - The word list and the re-ranking are part of Method A and must be described with its results.
+- English words are searched as typed and also in Devanagari (`english_policy: both`). Issue 10
+  reports a study where converting every word hurt retrieval, so the three policies must be
+  compared in the ablation (E4) before we settle on one.
 - A Nepali speaker should check `function_words.tsv`.
