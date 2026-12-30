@@ -56,8 +56,8 @@ Container Toolkit was skipped because the demo runs on CPU.
 | Windows clock was 8 hours fast (Ubuntu's was correct) | Synced; checked against internet time |
 
 ### Notion
-Hub, Milestones (23 rows), Agent Work Board (72 to do, 3 done), Daily Log and five agent pages
-are set up. Links are in `docs/setup/NOTION.md`. *Person* fields are empty until teammates
+Hub, Milestones (23 rows), Work Board, Daily Log, five student pages and a
+Teacher View are set up. Links are in `docs/setup/NOTION.md`. *Person* fields are empty until teammates
 join the workspace.
 
 ### Differences from the setup guide
