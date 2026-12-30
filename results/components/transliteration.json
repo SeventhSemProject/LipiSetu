@@ -1,0 +1,111 @@
+{
+  "model": "manasdutta04/indicxlit-en-indic-ct2@80cae2d4fffd21b3263c0d5d82fabb1952d371e3",
+  "match": "spellings that are equal after fold()",
+  "validation_by_weight": {
+    "0.0": {
+      "words": 2804,
+      "top1": 0.7682,
+      "top3": 0.9479,
+      "top5": 0.9679
+    },
+    "0.02": {
+      "words": 2804,
+      "top1": 0.771,
+      "top3": 0.9476,
+      "top5": 0.9679
+    },
+    "0.05": {
+      "words": 2804,
+      "top1": 0.7739,
+      "top3": 0.9486,
+      "top5": 0.9679
+    },
+    "0.1": {
+      "words": 2804,
+      "top1": 0.7807,
+      "top3": 0.9494,
+      "top5": 0.9679
+    },
+    "0.15": {
+      "words": 2804,
+      "top1": 0.7792,
+      "top3": 0.949,
+      "top5": 0.9679
+    },
+    "0.2": {
+      "words": 2804,
+      "top1": 0.7803,
+      "top3": 0.949,
+      "top5": 0.9679
+    },
+    "0.3": {
+      "words": 2804,
+      "top1": 0.78,
+      "top3": 0.9494,
+      "top5": 0.9679
+    },
+    "0.5": {
+      "words": 2804,
+      "top1": 0.7767,
+      "top3": 0.949,
+      "top5": 0.9679
+    }
+  },
+  "chosen_weight": 0.1,
+  "test_model_order": {
+    "AK-Freq": {
+      "words": 2108,
+      "top1": 0.8174,
+      "top3": 0.9179,
+      "top5": 0.9379
+    },
+    "AK-NEF": {
+      "words": 817,
+      "top1": 0.5055,
+      "top3": 0.7234,
+      "top5": 0.7846
+    },
+    "AK-NEI": {
+      "words": 1176,
+      "top1": 0.5612,
+      "top3": 0.7849,
+      "top5": 0.8291
+    },
+    "all": {
+      "words": 4101,
+      "top1": 0.6818,
+      "top3": 0.841,
+      "top5": 0.8761
+    }
+  },
+  "test_with_word_counts": {
+    "AK-Freq": {
+      "words": 2108,
+      "top1": 0.8468,
+      "top3": 0.9269,
+      "top5": 0.9379
+    },
+    "AK-NEF": {
+      "words": 817,
+      "top1": 0.5312,
+      "top3": 0.7393,
+      "top5": 0.7846
+    },
+    "AK-NEI": {
+      "words": 1176,
+      "top1": 0.6054,
+      "top3": 0.7968,
+      "top5": 0.8291
+    },
+    "all": {
+      "words": 4101,
+      "top1": 0.7147,
+      "top3": 0.8522,
+      "top5": 0.8761
+    }
+  },
+  "uncached_8_word_query_ms": {
+    "median": 17.8,
+    "p95": 22.0
+  }
+}

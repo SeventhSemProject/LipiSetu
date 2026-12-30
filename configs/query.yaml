@@ -1,0 +1,22 @@
+# Query processing. Owner: Manish. Read by lipisetu.query.config.
+
+# How many Devanagari candidates each Roman word gets in Method A.
+top_k: 3
+
+# What Method A does with English words in a query:
+#   keep           search the English word as typed
+#   transliterate  search its Devanagari spellings (height -> हाइट)
+#   both           search both
+english_policy: both
+
+transliterator:
+  # IndicXlit (AI4Bharat, MIT) converted to CTranslate2 int8. See ADR 0004.
+  repo: manasdutta04/indicxlit-en-indic-ct2
+  revision: 80cae2d4fffd21b3263c0d5d82fabb1952d371e3
+  beam_size: 5
+  threads: 4
+
+# Word counts from our passages. They move common words above rare spellings.
+# Without this file, candidates keep IndicXlit's own order.
+word_counts: models/vocab/word_counts.tsv
+word_count_weight: 0.1
