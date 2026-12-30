@@ -16,3 +16,6 @@ __pycache__/
 briefings/**/*.mp4
 briefings/**/*.wav
 *.wav
+
+# Claude Code local settings (never committed)
+.claude/
