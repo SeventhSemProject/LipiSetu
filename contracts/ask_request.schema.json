@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Method": {
+      "description": "Retrieval methods the API accepts. Extra research runs are named in run files.",
+      "enum": [
+        "bm25",
+        "dense",
+        "A",
+        "B",
+        "C"
+      ],
+      "title": "Method",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "query": {
+      "maxLength": 512,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Query",
+      "type": "string"
+    },
+    "k": {
+      "default": 5,
+      "maximum": 20,
+      "minimum": 1,
+      "title": "K",
+      "type": "integer"
+    },
+    "method": {
+      "$ref": "#/$defs/Method",
+      "default": "C"
+    }
+  },
+  "required": [
+    "query"
+  ],
+  "title": "AskRequest",
+  "type": "object"
+}

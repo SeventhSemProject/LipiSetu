@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "`qid Q0 pid rank score run_name`. rank starts at 1.",
+  "properties": {
+    "qid": {
+      "pattern": "^\\S+$",
+      "title": "Qid",
+      "type": "string"
+    },
+    "pid": {
+      "pattern": "^\\S+$",
+      "title": "Pid",
+      "type": "string"
+    },
+    "rank": {
+      "minimum": 1,
+      "title": "Rank",
+      "type": "integer"
+    },
+    "score": {
+      "title": "Score",
+      "type": "number"
+    },
+    "run_name": {
+      "pattern": "^\\S+$",
+      "title": "Run Name",
+      "type": "string"
+    }
+  },
+  "required": [
+    "qid",
+    "pid",
+    "rank",
+    "score",
+    "run_name"
+  ],
+  "title": "RunLine",
+  "type": "object"
+}

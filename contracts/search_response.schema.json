@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "DetectedScript": {
+      "enum": [
+        "devanagari",
+        "romanized",
+        "english",
+        "mixed",
+        "unknown"
+      ],
+      "title": "DetectedScript",
+      "type": "string"
+    },
+    "SearchResult": {
+      "additionalProperties": false,
+      "properties": {
+        "pid": {
+          "pattern": "^\\S+$",
+          "title": "Pid",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Title",
+          "type": "string"
+        },
+        "snippet": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Snippet",
+          "type": "string"
+        },
+        "score": {
+          "title": "Score",
+          "type": "number"
+        },
+        "rank": {
+          "minimum": 1,
+          "title": "Rank",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "pid",
+        "title",
+        "snippet",
+        "score",
+        "rank"
+      ],
+      "title": "SearchResult",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "transliterations holds whole-query Devanagari versions, best first.\n\nIt is empty when nothing was transliterated.",
+  "properties": {
+    "detected_script": {
+      "$ref": "#/$defs/DetectedScript"
+    },
+    "normalized_query": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Normalized Query",
+      "type": "string"
+    },
+    "transliterations": {
+      "items": {
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "title": "Transliterations",
+      "type": "array"
+    },
+    "results": {
+      "items": {
+        "$ref": "#/$defs/SearchResult"
+      },
+      "title": "Results",
+      "type": "array"
+    }
+  },
+  "required": [
+    "detected_script",
+    "normalized_query",
+    "transliterations",
+    "results"
+  ],
+  "title": "SearchResponse",
+  "type": "object"
+}

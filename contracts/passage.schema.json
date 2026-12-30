@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A line of passages.jsonl.",
+  "properties": {
+    "pid": {
+      "pattern": "^\\S+$",
+      "title": "Pid",
+      "type": "string"
+    },
+    "title": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Title",
+      "type": "string"
+    },
+    "text": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Text",
+      "type": "string"
+    },
+    "url": {
+      "pattern": "^https?://\\S+$",
+      "title": "Url",
+      "type": "string"
+    },
+    "wiki_revid": {
+      "minimum": 1,
+      "title": "Wiki Revid",
+      "type": "integer"
+    },
+    "n_words": {
+      "minimum": 1,
+      "title": "N Words",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "pid",
+    "title",
+    "text",
+    "url",
+    "wiki_revid",
+    "n_words"
+  ],
+  "title": "Passage",
+  "type": "object"
+}
