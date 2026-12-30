@@ -65,3 +65,10 @@ def test_topics():
     assert topic_of("क", ["नेपाली फुटबल खेलाडीहरू", "जीवित मानिसहरू"]) == "sports"
     assert topic_of("क", ["पर्वत जिल्लाका ठाउँहरू"]) == "geography"
     assert topic_of("कुनै कुरा", ["सन् १९८७ मा जन्म"]) == "other"
+
+
+def test_measures_keep_both_ends_of_a_range():
+    text = " ".join(
+        article_paragraphs("यो चराको पखेटा {{convert|226|to|360|cm|in}} र {{convert|300|m|ft}} छ।")
+    )
+    assert "226 to 360 cm र 300 m" in text

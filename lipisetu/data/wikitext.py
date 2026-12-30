@@ -31,6 +31,7 @@ _BLOCK_TAGS = {"br", "p", "div", "li", "dd", "dt", "blockquote", "poem", "center
 
 # Templates that show their text inline. Every other template is dropped.
 _LAST_ARG = {"lang", "transl", "transliteration", "lang-ne", "flagg"}
+_RANGE_WORDS = {"to", "-", "–", "and", "or", "by", "x", "×", "to(-)", "and(-)", "+/-", "±"}
 _FIRST_ARG = {"nowrap", "small", "big", "nobold", "nobr", "sm", "flag", "झण्डा", "link", "ill"}
 _NUMBER_ARG = {"formatnum", "num", "val"}
 
@@ -65,8 +66,16 @@ def _template_text(node: Template) -> str:
     if name in _FIRST_ARG or name in _NUMBER_ARG:
         return _nodes_text(args[0].value)
     if name in {"convert", "cvt"} and len(args) >= 2:
-        return f"{_nodes_text(args[0].value).strip()} {_nodes_text(args[1].value).strip()}"
+        return _measure([_nodes_text(arg.value).strip() for arg in args])
     return ""
+
+
+def _measure(args: list[str]) -> str:
+    """The first unit of {{convert}}: "300 m", or "226 to 360 cm" for a range."""
+    end = 2
+    if args[1].lower() in _RANGE_WORDS and len(args) >= 4:
+        end = 4
+    return " ".join(args[:end])
 
 
 def _nodes_text(code) -> str:
