@@ -10,6 +10,8 @@
 - `docs/research/build_pdf.sh`: builds the PDF and stops if any letter is missing
 - `docs/research/watchlist.md`: first check on 30 December
 - `docs/research/error_taxonomy.md`: draft guide for RQ4
+- Pull request: #7 (waiting for a person to review and merge)
+- Notes for teammates: #8 (Bishesh, datasets), #9 (Shova, baselines), #10 (Manish, Method A)
 
 ## Main findings for the team
 
