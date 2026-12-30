@@ -16,6 +16,7 @@ from pathlib import Path
 import yaml
 
 from lipisetu.data.romanize import itrans_plain, itrans_raw, uroman_raw
+from lipisetu.text.normalize import fold
 
 CONFIG = Path("configs/noise.yaml")
 LEXICON = Path("data/lexicon/roman_variants.tsv")
@@ -65,9 +66,17 @@ def _cutter(sounds) -> Callable[[str], list[Sound]]:
     return cut
 
 
+_cut_itrans = _cutter(_ITRANS_SOUNDS)
+
+
+def itrans_sounds(word: str) -> list[Sound]:
+    """The sounds of a Devanagari word, from its ITRANS spelling."""
+    return _cut_itrans(itrans_raw(word))
+
+
 # form -> (raw romanizer for one word, cutter, function that gives the clean form of a raw word)
 _SCHEMES = {
-    "rom_itrans": (itrans_raw, _cutter(_ITRANS_SOUNDS), itrans_plain),
+    "rom_itrans": (itrans_raw, _cut_itrans, itrans_plain),
     "rom_uroman": (uroman_raw, _cutter(_UROMAN_SOUNDS), str.lower),
 }
 
@@ -112,6 +121,13 @@ def _drop_medial_schwa(sounds: list[Sound]) -> list[Sound]:
     return out
 
 
+def droppable_schwas(sounds: list[Sound]) -> tuple[set[int], set[int]]:
+    """Positions of the schwas the two rules can drop: inside the word, and at the end."""
+    final = {len(sounds) - 1} if len(_drop_final_schwa(sounds)) < len(sounds) else set()
+    kept = {id(s) for s in _drop_medial_schwa(sounds)}
+    return {i for i, s in enumerate(sounds) if id(s) not in kept}, final
+
+
 def _respell(kinds: set[str], change: Callable[[str], str]) -> Callable[[list[Sound]], list[Sound]]:
     def op(sounds: list[Sound]) -> list[Sound]:
         return [Sound(s.kind, change(s.text)) if s.kind in kinds else s for s in sounds]
@@ -135,6 +151,7 @@ _OPS: dict[str, Callable[[list[Sound]], list[Sound]]] = {
     ),
     "s_for_sh": _respell({"श", "ष"}, lambda t: "s"),
     "w_for_v": _respell({"व"}, lambda t: "w"),
+    "b_for_v": _respell({"व"}, lambda t: "b" if t == "v" else t),
     "drop_nasal": lambda sounds: [s for s in sounds if s.kind != "nasal"],
 }
 OP_NAMES = (*_OPS, REAL_VARIANT)
@@ -147,13 +164,13 @@ class NoisyText:
 
 
 def load_variants(path: Path = LEXICON) -> dict[str, tuple[list[str], list[int]]]:
-    """Read the lexicon: Devanagari word -> (Roman spellings, how often each was seen)."""
+    """Read the lexicon: folded Devanagari word -> (Roman spellings, how often each was seen)."""
     variants: dict[str, tuple[list[str], list[int]]] = {}
     with path.open(encoding="utf-8") as lines:
         next(lines)
         for line in lines:
             word, roman, count = line.rstrip("\n").split("\t")[:3]
-            spellings, counts = variants.setdefault(word, ([], []))
+            spellings, counts = variants.setdefault(fold(word), ([], []))
             spellings.append(roman)
             counts.append(int(count))
     return variants
@@ -190,8 +207,9 @@ class NoiseGenerator:
 
     def _word(self, word: str, form: str) -> tuple[str, list[str]]:
         romanize, cut, clean = _SCHEMES[form]
-        if word in self.variants and self._rng.random() < self.real_variant:
-            spellings, counts = self.variants[word]
+        variant = self.variants.get(fold(word)) if self.variants else None
+        if variant and self._rng.random() < self.real_variant:
+            spellings, counts = variant
             return self._rng.choices(spellings, counts)[0], [REAL_VARIANT]
         # See _FOR_UROMAN: the clean form does not use it.
         sounds = cut(romanize(word.translate(_FOR_UROMAN) if form == "rom_uroman" else word))

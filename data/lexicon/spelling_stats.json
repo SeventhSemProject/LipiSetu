@@ -1,0 +1,940 @@
+{
+ "words": 4220,
+ "typed_words": 908222,
+ "words_with_several_spellings": 1146,
+ "most_spellings_for_a_word": 11,
+ "people": {
+  "typed_words": 908222,
+  "lined_up": 0.933,
+  "features": {
+   "छ": {
+    "typed_words": 70368,
+    "different_words": 168,
+    "share_of_typed": {
+     "chh": 0.084,
+     "ch": 0.181,
+     "x": 0.735
+    },
+    "mean_over_words": {
+     "chh": 0.096,
+     "ch": 0.143,
+     "x": 0.761
+    }
+   },
+   "भ": {
+    "typed_words": 27907,
+    "different_words": 173,
+    "share_of_typed": {
+     "bh": 0.347,
+     "v": 0.651,
+     "b": 0.002
+    },
+    "mean_over_words": {
+     "bh": 0.55,
+     "v": 0.433,
+     "b": 0.017
+    }
+   },
+   "फ": {
+    "typed_words": 9252,
+    "different_words": 82,
+    "share_of_typed": {
+     "ph": 0.046,
+     "f": 0.954,
+     "p": 0.0
+    },
+    "mean_over_words": {
+     "ph": 0.065,
+     "f": 0.935,
+     "p": 0.0
+    }
+   },
+   "other aspirates (ख घ झ थ ध ठ ढ)": {
+    "typed_words": 50394,
+    "different_words": 592,
+    "share_of_typed": {
+     "h kept": 0.973,
+     "h dropped": 0.027
+    },
+    "mean_over_words": {
+     "h kept": 0.971,
+     "h dropped": 0.029
+    }
+   },
+   "श ष": {
+    "typed_words": 15255,
+    "different_words": 161,
+    "share_of_typed": {
+     "sh": 0.755,
+     "s": 0.245
+    },
+    "mean_over_words": {
+     "sh": 0.649,
+     "s": 0.351
+    }
+   },
+   "व": {
+    "typed_words": 12583,
+    "different_words": 224,
+    "share_of_typed": {
+     "v": 0.174,
+     "w": 0.525,
+     "b": 0.301,
+     "o": 0.0
+    },
+    "mean_over_words": {
+     "v": 0.225,
+     "w": 0.494,
+     "b": 0.281,
+     "o": 0.0
+    }
+   },
+   "आ": {
+    "typed_words": 309839,
+    "different_words": 1905,
+    "share_of_typed": {
+     "aa": 0.08,
+     "a": 0.92
+    },
+    "mean_over_words": {
+     "aa": 0.088,
+     "a": 0.912
+    }
+   },
+   "ई": {
+    "typed_words": 91542,
+    "different_words": 554,
+    "share_of_typed": {
+     "ee": 0.173,
+     "ii": 0.009,
+     "i": 0.801,
+     "y": 0.017
+    },
+    "mean_over_words": {
+     "ee": 0.029,
+     "ii": 0.019,
+     "i": 0.927,
+     "y": 0.025
+    }
+   },
+   "ऊ": {
+    "typed_words": 16268,
+    "different_words": 82,
+    "share_of_typed": {
+     "oo": 0.019,
+     "uu": 0.004,
+     "u": 0.977
+    },
+    "mean_over_words": {
+     "oo": 0.074,
+     "uu": 0.024,
+     "u": 0.902
+    }
+   },
+   "chandrabindu": {
+    "typed_words": 6796,
+    "different_words": 69,
+    "share_of_typed": {
+     "n": 0.386,
+     "m": 0.018,
+     "": 0.596
+    },
+    "mean_over_words": {
+     "n": 0.529,
+     "m": 0.036,
+     "": 0.434
+    }
+   },
+   "silent schwa inside the word": {
+    "typed_words": 32512,
+    "different_words": 668,
+    "share_of_typed": {
+     "a": 0.634,
+     "": 0.366
+    },
+    "mean_over_words": {
+     "a": 0.646,
+     "": 0.354
+    }
+   },
+   "silent schwa at the end": {
+    "typed_words": 146296,
+    "different_words": 1204,
+    "share_of_typed": {
+     "a": 0.228,
+     "": 0.772
+    },
+    "mean_over_words": {
+     "a": 0.198,
+     "": 0.802
+    }
+   },
+   "spoken schwa": {
+    "typed_words": 346935,
+    "different_words": 1642,
+    "share_of_typed": {
+     "ah": 0.0,
+     "a": 0.954,
+     "": 0.046
+    },
+    "mean_over_words": {
+     "ah": 0.0,
+     "a": 0.934,
+     "": 0.066
+    }
+   }
+  }
+ },
+ "synthetic": {
+  "rom_itrans, clean": {
+   "typed_words": 4220,
+   "lined_up": 0.982,
+   "features": {
+    "छ": {
+     "typed_words": 171,
+     "different_words": 169,
+     "share_of_typed": {
+      "chh": 0.0,
+      "ch": 1.0,
+      "x": 0.0
+     },
+     "mean_over_words": {
+      "chh": 0.0,
+      "ch": 1.0,
+      "x": 0.0
+     }
+    },
+    "भ": {
+     "typed_words": 185,
+     "different_words": 184,
+     "share_of_typed": {
+      "bh": 1.0,
+      "v": 0.0,
+      "b": 0.0
+     },
+     "mean_over_words": {
+      "bh": 1.0,
+      "v": 0.0,
+      "b": 0.0
+     }
+    },
+    "फ": {
+     "typed_words": 105,
+     "different_words": 102,
+     "share_of_typed": {
+      "ph": 1.0,
+      "f": 0.0,
+      "p": 0.0
+     },
+     "mean_over_words": {
+      "ph": 1.0,
+      "f": 0.0,
+      "p": 0.0
+     }
+    },
+    "other aspirates (ख घ झ थ ध ठ ढ)": {
+     "typed_words": 617,
+     "different_words": 608,
+     "share_of_typed": {
+      "h kept": 1.0,
+      "h dropped": 0.0
+     },
+     "mean_over_words": {
+      "h kept": 1.0,
+      "h dropped": 0.0
+     }
+    },
+    "श ष": {
+     "typed_words": 168,
+     "different_words": 164,
+     "share_of_typed": {
+      "sh": 1.0,
+      "s": 0.0
+     },
+     "mean_over_words": {
+      "sh": 1.0,
+      "s": 0.0
+     }
+    },
+    "व": {
+     "typed_words": 249,
+     "different_words": 245,
+     "share_of_typed": {
+      "v": 1.0,
+      "w": 0.0,
+      "b": 0.0,
+      "o": 0.0
+     },
+     "mean_over_words": {
+      "v": 1.0,
+      "w": 0.0,
+      "b": 0.0,
+      "o": 0.0
+     }
+    },
+    "आ": {
+     "typed_words": 2304,
+     "different_words": 1990,
+     "share_of_typed": {
+      "aa": 0.0,
+      "a": 1.0
+     },
+     "mean_over_words": {
+      "aa": 0.0,
+      "a": 1.0
+     }
+    },
+    "ई": {
+     "typed_words": 596,
+     "different_words": 585,
+     "share_of_typed": {
+      "ee": 0.0,
+      "ii": 0.0,
+      "i": 1.0,
+      "y": 0.0
+     },
+     "mean_over_words": {
+      "ee": 0.0,
+      "ii": 0.0,
+      "i": 1.0,
+      "y": 0.0
+     }
+    },
+    "ऊ": {
+     "typed_words": 86,
+     "different_words": 86,
+     "share_of_typed": {
+      "oo": 0.0,
+      "uu": 0.0,
+      "u": 1.0
+     },
+     "mean_over_words": {
+      "oo": 0.0,
+      "uu": 0.0,
+      "u": 1.0
+     }
+    },
+    "chandrabindu": {
+     "typed_words": 69,
+     "different_words": 69,
+     "share_of_typed": {
+      "n": 1.0,
+      "m": 0.0,
+      "": 0.0
+     },
+     "mean_over_words": {
+      "n": 1.0,
+      "m": 0.0,
+      "": 0.0
+     }
+    },
+    "silent schwa inside the word": {
+     "typed_words": 768,
+     "different_words": 742,
+     "share_of_typed": {
+      "a": 1.0,
+      "": 0.0
+     },
+     "mean_over_words": {
+      "a": 1.0,
+      "": 0.0
+     }
+    },
+    "silent schwa at the end": {
+     "typed_words": 1372,
+     "different_words": 1372,
+     "share_of_typed": {
+      "a": 1.0,
+      "": 0.0
+     },
+     "mean_over_words": {
+      "a": 1.0,
+      "": 0.0
+     }
+    },
+    "spoken schwa": {
+     "typed_words": 2137,
+     "different_words": 1795,
+     "share_of_typed": {
+      "ah": 0.0,
+      "a": 1.0,
+      "": 0.0
+     },
+     "mean_over_words": {
+      "ah": 0.0,
+      "a": 1.0,
+      "": 0.0
+     }
+    }
+   }
+  },
+  "rom_itrans, noise": {
+   "typed_words": 84400,
+   "lined_up": 0.983,
+   "features": {
+    "छ": {
+     "typed_words": 3420,
+     "different_words": 169,
+     "share_of_typed": {
+      "chh": 0.05,
+      "ch": 0.202,
+      "x": 0.748
+     },
+     "mean_over_words": {
+      "chh": 0.05,
+      "ch": 0.203,
+      "x": 0.748
+     }
+    },
+    "भ": {
+     "typed_words": 3700,
+     "different_words": 184,
+     "share_of_typed": {
+      "bh": 0.509,
+      "v": 0.464,
+      "b": 0.027
+     },
+     "mean_over_words": {
+      "bh": 0.51,
+      "v": 0.463,
+      "b": 0.027
+     }
+    },
+    "फ": {
+     "typed_words": 2100,
+     "different_words": 102,
+     "share_of_typed": {
+      "ph": 0.05,
+      "f": 0.946,
+      "p": 0.004
+     },
+     "mean_over_words": {
+      "ph": 0.05,
+      "f": 0.946,
+      "p": 0.004
+     }
+    },
+    "other aspirates (ख घ झ थ ध ठ ढ)": {
+     "typed_words": 12340,
+     "different_words": 608,
+     "share_of_typed": {
+      "h kept": 0.953,
+      "h dropped": 0.047
+     },
+     "mean_over_words": {
+      "h kept": 0.953,
+      "h dropped": 0.047
+     }
+    },
+    "श ष": {
+     "typed_words": 3360,
+     "different_words": 164,
+     "share_of_typed": {
+      "sh": 0.663,
+      "s": 0.337
+     },
+     "mean_over_words": {
+      "sh": 0.664,
+      "s": 0.336
+     }
+    },
+    "व": {
+     "typed_words": 5020,
+     "different_words": 247,
+     "share_of_typed": {
+      "v": 0.228,
+      "w": 0.496,
+      "b": 0.276,
+      "o": 0.0
+     },
+     "mean_over_words": {
+      "v": 0.229,
+      "w": 0.495,
+      "b": 0.276,
+      "o": 0.0
+     }
+    },
+    "आ": {
+     "typed_words": 46140,
+     "different_words": 1993,
+     "share_of_typed": {
+      "aa": 0.039,
+      "a": 0.961
+     },
+     "mean_over_words": {
+      "aa": 0.039,
+      "a": 0.961
+     }
+    },
+    "ई": {
+     "typed_words": 11940,
+     "different_words": 586,
+     "share_of_typed": {
+      "ee": 0.0,
+      "ii": 0.023,
+      "i": 0.977,
+      "y": 0.0
+     },
+     "mean_over_words": {
+      "ee": 0.0,
+      "ii": 0.023,
+      "i": 0.977,
+      "y": 0.0
+     }
+    },
+    "ऊ": {
+     "typed_words": 1720,
+     "different_words": 86,
+     "share_of_typed": {
+      "oo": 0.0,
+      "uu": 0.046,
+      "u": 0.954
+     },
+     "mean_over_words": {
+      "oo": 0.0,
+      "uu": 0.046,
+      "u": 0.954
+     }
+    },
+    "chandrabindu": {
+     "typed_words": 1380,
+     "different_words": 69,
+     "share_of_typed": {
+      "n": 0.55,
+      "m": 0.0,
+      "": 0.45
+     },
+     "mean_over_words": {
+      "n": 0.55,
+      "m": 0.0,
+      "": 0.45
+     }
+    },
+    "silent schwa inside the word": {
+     "typed_words": 15380,
+     "different_words": 743,
+     "share_of_typed": {
+      "a": 0.653,
+      "": 0.347
+     },
+     "mean_over_words": {
+      "a": 0.656,
+      "": 0.344
+     }
+    },
+    "silent schwa at the end": {
+     "typed_words": 27500,
+     "different_words": 1375,
+     "share_of_typed": {
+      "a": 0.196,
+      "": 0.804
+     },
+     "mean_over_words": {
+      "a": 0.196,
+      "": 0.804
+     }
+    },
+    "spoken schwa": {
+     "typed_words": 42740,
+     "different_words": 1795,
+     "share_of_typed": {
+      "ah": 0.0,
+      "a": 0.996,
+      "": 0.004
+     },
+     "mean_over_words": {
+      "ah": 0.0,
+      "a": 0.996,
+      "": 0.004
+     }
+    }
+   }
+  },
+  "rom_uroman, clean": {
+   "typed_words": 4220,
+   "lined_up": 0.809,
+   "features": {
+    "छ": {
+     "typed_words": 145,
+     "different_words": 144,
+     "share_of_typed": {
+      "chh": 0.0,
+      "ch": 1.0,
+      "x": 0.0
+     },
+     "mean_over_words": {
+      "chh": 0.0,
+      "ch": 1.0,
+      "x": 0.0
+     }
+    },
+    "भ": {
+     "typed_words": 147,
+     "different_words": 146,
+     "share_of_typed": {
+      "bh": 1.0,
+      "v": 0.0,
+      "b": 0.0
+     },
+     "mean_over_words": {
+      "bh": 1.0,
+      "v": 0.0,
+      "b": 0.0
+     }
+    },
+    "फ": {
+     "typed_words": 82,
+     "different_words": 81,
+     "share_of_typed": {
+      "ph": 1.0,
+      "f": 0.0,
+      "p": 0.0
+     },
+     "mean_over_words": {
+      "ph": 1.0,
+      "f": 0.0,
+      "p": 0.0
+     }
+    },
+    "other aspirates (ख घ झ थ ध ठ ढ)": {
+     "typed_words": 467,
+     "different_words": 462,
+     "share_of_typed": {
+      "h kept": 1.0,
+      "h dropped": 0.0
+     },
+     "mean_over_words": {
+      "h kept": 1.0,
+      "h dropped": 0.0
+     }
+    },
+    "श ष": {
+     "typed_words": 112,
+     "different_words": 112,
+     "share_of_typed": {
+      "sh": 1.0,
+      "s": 0.0
+     },
+     "mean_over_words": {
+      "sh": 1.0,
+      "s": 0.0
+     }
+    },
+    "व": {
+     "typed_words": 218,
+     "different_words": 214,
+     "share_of_typed": {
+      "v": 1.0,
+      "w": 0.0,
+      "b": 0.0,
+      "o": 0.0
+     },
+     "mean_over_words": {
+      "v": 1.0,
+      "w": 0.0,
+      "b": 0.0,
+      "o": 0.0
+     }
+    },
+    "आ": {
+     "typed_words": 1963,
+     "different_words": 1684,
+     "share_of_typed": {
+      "aa": 1.0,
+      "a": 0.0
+     },
+     "mean_over_words": {
+      "aa": 1.0,
+      "a": 0.0
+     }
+    },
+    "ई": {
+     "typed_words": 496,
+     "different_words": 485,
+     "share_of_typed": {
+      "ee": 0.0,
+      "ii": 1.0,
+      "i": 0.0,
+      "y": 0.0
+     },
+     "mean_over_words": {
+      "ee": 0.0,
+      "ii": 1.0,
+      "i": 0.0,
+      "y": 0.0
+     }
+    },
+    "ऊ": {
+     "typed_words": 78,
+     "different_words": 78,
+     "share_of_typed": {
+      "oo": 0.0,
+      "uu": 1.0,
+      "u": 0.0
+     },
+     "mean_over_words": {
+      "oo": 0.0,
+      "uu": 1.0,
+      "u": 0.0
+     }
+    },
+    "chandrabindu": {
+     "typed_words": 62,
+     "different_words": 62,
+     "share_of_typed": {
+      "n": 0.0,
+      "m": 1.0,
+      "": 0.0
+     },
+     "mean_over_words": {
+      "n": 0.0,
+      "m": 1.0,
+      "": 0.0
+     }
+    },
+    "silent schwa inside the word": {
+     "typed_words": 644,
+     "different_words": 625,
+     "share_of_typed": {
+      "a": 1.0,
+      "": 0.0
+     },
+     "mean_over_words": {
+      "a": 1.0,
+      "": 0.0
+     }
+    },
+    "silent schwa at the end": {
+     "typed_words": 1115,
+     "different_words": 1115,
+     "share_of_typed": {
+      "a": 0.0,
+      "": 1.0
+     },
+     "mean_over_words": {
+      "a": 0.0,
+      "": 1.0
+     }
+    },
+    "spoken schwa": {
+     "typed_words": 1712,
+     "different_words": 1450,
+     "share_of_typed": {
+      "ah": 0.0,
+      "a": 0.96,
+      "": 0.04
+     },
+     "mean_over_words": {
+      "ah": 0.0,
+      "a": 0.956,
+      "": 0.044
+     }
+    }
+   }
+  },
+  "rom_uroman, noise": {
+   "typed_words": 84400,
+   "lined_up": 0.958,
+   "features": {
+    "छ": {
+     "typed_words": 3420,
+     "different_words": 169,
+     "share_of_typed": {
+      "chh": 0.055,
+      "ch": 0.198,
+      "x": 0.747
+     },
+     "mean_over_words": {
+      "chh": 0.054,
+      "ch": 0.2,
+      "x": 0.746
+     }
+    },
+    "भ": {
+     "typed_words": 3532,
+     "different_words": 176,
+     "share_of_typed": {
+      "bh": 0.521,
+      "v": 0.449,
+      "b": 0.03
+     },
+     "mean_over_words": {
+      "bh": 0.521,
+      "v": 0.45,
+      "b": 0.03
+     }
+    },
+    "फ": {
+     "typed_words": 2100,
+     "different_words": 102,
+     "share_of_typed": {
+      "ph": 0.052,
+      "f": 0.943,
+      "p": 0.004
+     },
+     "mean_over_words": {
+      "ph": 0.052,
+      "f": 0.943,
+      "p": 0.004
+     }
+    },
+    "other aspirates (ख घ झ थ ध ठ ढ)": {
+     "typed_words": 11965,
+     "different_words": 592,
+     "share_of_typed": {
+      "h kept": 0.946,
+      "h dropped": 0.054
+     },
+     "mean_over_words": {
+      "h kept": 0.946,
+      "h dropped": 0.054
+     }
+    },
+    "श ष": {
+     "typed_words": 3110,
+     "different_words": 162,
+     "share_of_typed": {
+      "sh": 0.625,
+      "s": 0.375
+     },
+     "mean_over_words": {
+      "sh": 0.592,
+      "s": 0.408
+     }
+    },
+    "व": {
+     "typed_words": 4950,
+     "different_words": 244,
+     "share_of_typed": {
+      "v": 0.225,
+      "w": 0.496,
+      "b": 0.279,
+      "o": 0.0
+     },
+     "mean_over_words": {
+      "v": 0.226,
+      "w": 0.496,
+      "b": 0.278,
+      "o": 0.0
+     }
+    },
+    "आ": {
+     "typed_words": 45522,
+     "different_words": 1965,
+     "share_of_typed": {
+      "aa": 0.099,
+      "a": 0.901
+     },
+     "mean_over_words": {
+      "aa": 0.099,
+      "a": 0.901
+     }
+    },
+    "ई": {
+     "typed_words": 11813,
+     "different_words": 580,
+     "share_of_typed": {
+      "ee": 0.0,
+      "ii": 0.098,
+      "i": 0.902,
+      "y": 0.0
+     },
+     "mean_over_words": {
+      "ee": 0.0,
+      "ii": 0.099,
+      "i": 0.901,
+      "y": 0.0
+     }
+    },
+    "ऊ": {
+     "typed_words": 1699,
+     "different_words": 85,
+     "share_of_typed": {
+      "oo": 0.0,
+      "uu": 0.101,
+      "u": 0.899
+     },
+     "mean_over_words": {
+      "oo": 0.0,
+      "uu": 0.101,
+      "u": 0.899
+     }
+    },
+    "chandrabindu": {
+     "typed_words": 1380,
+     "different_words": 69,
+     "share_of_typed": {
+      "n": 0.444,
+      "m": 0.102,
+      "": 0.454
+     },
+     "mean_over_words": {
+      "n": 0.444,
+      "m": 0.102,
+      "": 0.454
+     }
+    },
+    "silent schwa inside the word": {
+     "typed_words": 15241,
+     "different_words": 737,
+     "share_of_typed": {
+      "a": 0.682,
+      "": 0.318
+     },
+     "mean_over_words": {
+      "a": 0.685,
+      "": 0.315
+     }
+    },
+    "silent schwa at the end": {
+     "typed_words": 27030,
+     "different_words": 1358,
+     "share_of_typed": {
+      "a": 0.0,
+      "": 1.0
+     },
+     "mean_over_words": {
+      "a": 0.0,
+      "": 1.0
+     }
+    },
+    "spoken schwa": {
+     "typed_words": 40869,
+     "different_words": 1728,
+     "share_of_typed": {
+      "ah": 0.0,
+      "a": 0.963,
+      "": 0.037
+     },
+     "mean_over_words": {
+      "ah": 0.0,
+      "a": 0.96,
+      "": 0.04
+     }
+    }
+   }
+  }
+ },
+ "coverage": {
+  "rom_itrans, clean": {
+   "typed_words": 0.67,
+   "mean_over_words": 0.472,
+   "most_common_spelling": 0.471
+  },
+  "rom_itrans, noise": {
+   "typed_words": 0.866,
+   "mean_over_words": 0.792,
+   "most_common_spelling": 0.798
+  },
+  "rom_uroman, clean": {
+   "typed_words": 0.434,
+   "mean_over_words": 0.216,
+   "most_common_spelling": 0.214
+  },
+  "rom_uroman, noise": {
+   "typed_words": 0.822,
+   "mean_over_words": 0.712,
+   "most_common_spelling": 0.717
+  }
+ }
+}
