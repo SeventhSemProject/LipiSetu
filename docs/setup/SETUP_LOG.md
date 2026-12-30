@@ -53,7 +53,12 @@ Container Toolkit was skipped because the demo runs on CPU.
 |---|---|
 | WSL could not start after installing | Restarted Windows |
 | Docker install timed out waiting for other packages | Ran it again with a longer wait |
-| Windows clock was 8 hours fast (Ubuntu's was correct) | Sync it in Windows Settings; to be confirmed |
+| Windows clock was 8 hours fast (Ubuntu's was correct) | Synced; checked against internet time |
+
+### Notion
+Hub, Milestones (23 rows), Agent Work Board (72 to do, 3 done), Daily Log and five agent pages
+are set up. Links are in `docs/setup/NOTION.md`. *Person* fields are empty until teammates
+join the workspace.
 
 ### Differences from the setup guide
 - `.claude/` is not committed. The setting that turns attribution off is in each worktree's
@@ -62,7 +67,6 @@ Container Toolkit was skipped because the demo runs on CPU.
   commits them.
 
 ### Not done yet
-- Notion hub, daily log and work board
 - IndicXlit check ("sagarmatha" to Nepali)
 - MCP servers approved and signed in inside Ubuntu
 - Voice for briefing videos
