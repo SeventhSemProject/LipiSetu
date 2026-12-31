@@ -6,10 +6,10 @@ the page for their own part.
 | Page | Topics |
 |---|---|
 | [Barosh](barosh.md) | Research gap, benchmark, typing by people and by machine, consent, why searches fail |
+| [Bhawana](bhawana.md) | Frontend, backend and API, one search step by step, database, test set, judging, kappa |
+| [Shova](shova.md) | Idea, gap and purpose, embeddings, fine-tuning, leakage, joining lists, nDCG, statistics |
 | [Manish](manish.md) | Cleaning text, script of each word, transliteration, BM25, 4-letter pieces, RAG |
 | [Bishesh](bishesh.md) | Architecture, engine, contracts, passages, spelling noise, Docker and CI |
-| [Shova](shova.md) | Idea, gap and purpose, embeddings, fine-tuning, leakage, joining lists, nDCG, statistics |
-| [Bhawana](bhawana.md) | Frontend, backend and API, one search step by step, database, test set, judging, kappa |
 
 ## The parts
 
