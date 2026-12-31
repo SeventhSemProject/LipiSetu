@@ -1,0 +1,25 @@
+# Spelling-noise generator (lipisetu/data/noise.py).
+# Each value is the chance that the operation is applied to a word it can change.
+# Values are the average over words in docs/data/spelling_variation.md, rounded to 0.05.
+# Operations run in this order, so a later one only sees what the earlier ones left:
+# chh_to_ch 0.6 means 60% of the chh that did not become x.
+seed: 20261230
+
+# Chance that a word is replaced by a spelling people really used (data/lexicon/roman_variants.tsv).
+# When this happens, no rule is applied to that word. Not measured: a choice, to be tested in E4.
+real_variant: 0.3
+
+ops:
+  drop_final_schwa: 0.8      # nepala -> nepal
+  drop_medial_schwa: 0.5     # sagaramatha -> sagarmatha (gives 35% overall, see the report)
+  merge_vowel_length: 0.9    # raamro -> ramro
+  chh_to_x: 0.75             # chha -> xa
+  chh_to_ch: 0.6             # chha -> cha
+  v_for_bh: 0.45             # bhayo -> vayo
+  f_for_ph: 0.95             # pheri -> feri
+  remove_aspiration: 0.05    # kh -> k, dh -> d
+  merge_retroflex: 1.0       # tt -> t, dd -> d (a choice, not measured)
+  s_for_sh: 0.35             # desh -> des
+  w_for_v: 0.5               # vidyalaya -> widyalaya
+  b_for_v: 0.55              # vikas -> bikas
+  drop_nasal: 0.45           # kahan -> kaha
