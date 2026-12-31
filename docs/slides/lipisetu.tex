@@ -1,0 +1,358 @@
+% LipiSetu progress presentation. Build: bash docs/slides/build.sh (XeLaTeX)
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{fontspec}
+\setsansfont{Noto Sans}
+\newfontfamily\devfont[Script=Devanagari]{Noto Sans Devanagari}
+\newcommand{\np}[1]{{\devfont #1}}
+\usepackage{booktabs,array,tikz,pgfplots}
+\usetikzlibrary{arrows.meta,positioning}
+\pgfplotsset{compat=1.17,legend image code/.code={}, ybar legend/.style={/pgfplots/legend image code/.code={\draw[#1,draw=none] (0mm,-1.2mm) rectangle (3.2mm,1.6mm);}}}
+
+\definecolor{ink}{HTML}{1F2A37}
+\definecolor{brand}{HTML}{1F5F99}
+\definecolor{accent}{HTML}{C8641B}
+\definecolor{soft}{HTML}{EAF1F7}
+\definecolor{mute}{HTML}{5B6876}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{structure}{fg=brand}
+\setbeamercolor{frametitle}{fg=brand}
+\setbeamercolor{alerted text}{fg=accent}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\color{brand}\textbullet}
+\setbeamertemplate{frametitle}{\vspace{3mm}\insertframetitle\par}
+\setbeamertemplate{footline}{\hbox to \paperwidth{\hspace{8mm}\color{mute}\scriptsize LipiSetu\hfill\insertframenumber\hspace{8mm}}\vspace{3mm}}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setlength{\leftmargini}{1.2em}
+\renewcommand{\arraystretch}{1.25}
+\newcommand{\src}[1]{\par\vspace{1.5mm}{\scriptsize\color{mute}#1\par}}
+\newcolumntype{K}[1]{>{\leavevmode\bfseries\color{brand}}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \vspace{12mm}
+  {\color{brand}\fontsize{30}{36}\selectfont\bfseries LipiSetu\quad\np{लिपि सेतु}\par}
+  \vspace{3mm}
+  {\Large Searching Nepali text in any script\par}
+  \vspace{10mm}
+  Barosh Manandhar \quad Manish Shahu \quad Bishesh Marasini\par\vspace{1mm}Shova Gelal \quad Bhawana Ojha\par
+  \vspace{2mm}
+  {\color{mute}Kathmandu University\par}
+  \vspace{8mm}
+  {\color{mute}\small Literature review, architecture and plan \quad|\quad December 2026\par}
+\end{frame}
+
+\begin{frame}{People type in Roman script, but documents are in Devanagari}
+  The same question can be typed in three ways:
+  \vspace{2mm}
+  \begin{center}
+  \begin{tabular}{@{}L{42mm}L{75mm}@{}}
+    \toprule
+    Devanagari & \np{सगरमाथा कति अग्लो छ?}\\
+    Romanized & sagarmatha kati aglo cha?\\
+    Mixed with English & Mount Everest kati height cha?\\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \vspace{2mm}
+  \begin{itemize}
+    \item Keyword search needs the same words in the question and the document. ``sagarmatha'' never matches \np{सगरमाथा}.
+    \item Roman Nepali has no standard spelling: ``huncha'', ``hunchha'' and ``hunxa'' are all \np{हुन्छ}.
+  \end{itemize}
+  \vspace{2mm}
+  \alert{Our goal:} the same question should find the same passages in any script.
+\end{frame}
+
+\begin{frame}{In related languages, Romanized queries hurt search quality}
+  \begin{center}
+  \begin{tikzpicture}
+  \begin{axis}[ybar,width=135mm,height=50mm,bar width=9mm,ymin=0,ymax=0.76,clip=false,enlarge x limits=0.17,
+    axis lines*=left,ytick=\empty,y axis line style={draw=none},axis line style={mute},tick style={draw=none},
+    symbolic x coords={BM25,mE5-base,mE5-large,BGE-M3},xtick=data,
+    nodes near coords,nodes near coords style={font=\scriptsize,/pgf/number format/assume math mode=true,color=ink,/pgf/number format/.cd,fixed,fixed zerofill,precision=3},
+    legend style={draw=none,at={(0,1.08)},anchor=south west,font=\small,legend columns=2,/tikz/every even column/.append style={column sep=4mm}}]
+    \addplot[fill=brand,draw=none] coordinates {(BM25,0.320)(mE5-base,0.622)(mE5-large,0.655)(BGE-M3,0.665)};
+    \addplot[fill=accent,draw=none] coordinates {(BM25,0.007)(mE5-base,0.239)(mE5-large,0.390)(BGE-M3,0.427)};
+    \legend{Native script,Romanized}
+  \end{axis}
+  \end{tikzpicture}
+  \end{center}
+  \vspace{-3mm}
+  Search quality (nDCG@10, where 1.0 is perfect) on 421 Hindi, Tamil and Telugu questions. BM25 is keyword search; the others are neural models.
+  \src{Chava, 2026 (preprint), Table 2. These are not our results, and they do not include Nepali.}
+\end{frame}
+
+\begin{frame}{We ask four research questions}
+  \begin{tabular}{@{}K{13mm}L{122mm}@{}}
+    RQ1 & \textbf{How big is the gap?} How much search quality is lost on Romanized and mixed queries, compared with Devanagari?\\[2mm]
+    RQ2 & \textbf{Is machine-made Roman text a fair test?} Does it give the same answer as queries typed by people?\\[2mm]
+    RQ3 & \textbf{What fixes it?} How much do three known methods recover, and what do they cost on Devanagari queries?\\[2mm]
+    RQ4 & \textbf{Why does it still fail?} Which spelling habits cause the remaining errors?\\
+  \end{tabular}
+  \vspace{5mm}
+
+  We apply proven methods to Nepali. We do not propose a new model architecture.
+\end{frame}
+
+\begin{frame}{Literature review: 67 sources opened and checked}
+  \footnotesize
+  \begin{tabular}{@{}L{38mm}L{101mm}@{}}
+    \toprule
+    \textbf{Theme} & \textbf{What earlier work shows}\\
+    \midrule
+    Script gap in search & Romanized queries hurt both keyword and neural search (Chari et al., 2025; Chava, 2026)\\
+    Mixed-script search & FIRE shared tasks studied Hindi from 2013 to 2016, before today's neural search (Sequiera et al., 2015)\\
+    Nepali search & Growing, but mostly single topics and Devanagari queries (Begha et al., 2025)\\
+    Romanized Nepali tools & Transliteration is improving quickly (Patel et al., 2026; Sapkota et al., 2026)\\
+    Spelling noise & Training on noisy spelling helps (Zhuang and Zuccon, 2021; Benton et al., 2025)\\
+    Machine vs human text & Evidence points both ways; not tested for Nepali search (Polas, 2026)\\
+    \bottomrule
+  \end{tabular}
+  \src{Searched arXiv, ACL Anthology, Hugging Face, GitHub and FIRE up to 30 December 2026; not Google Scholar.}
+\end{frame}
+
+\begin{frame}{Closest work: some fixes help, but others make search worse}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.50\textwidth}
+      \small
+      \textbf{Chava (2026), BGE-M3, nDCG@10}\par\vspace{1mm}
+      \begin{tabular}{@{}L{52mm}r@{}}
+        \toprule
+        Native-script query (target) & 0.665\\
+        Romanized query, no fix & 0.427\\
+        \midrule
+        Convert every word by rules & \alert{0.090}\\
+        Convert non-English words & 0.385\\
+        Translate to English (LLM) & 0.476\\
+        Combine three result lists & \textbf{0.509}\\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \small
+      \textbf{Chari et al. (SIGIR 2025)}
+      \begin{itemize}
+        \item Trained on half native, half Romanized queries
+        \item Romanized MRR@10 rose from 0.008 to 0.138 (Chinese) and 0.124 to 0.263 (Russian)
+      \end{itemize}
+      \vspace{2mm}
+      \textbf{Lessons for us}
+      \begin{itemize}
+        \item Do not convert English words
+        \item Combine several methods
+        \item Always check the cost on Devanagari
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Nepali work covers search or Romanized text, rarely both}
+  \footnotesize
+  \begin{tabular}{@{}L{45mm}L{52mm}L{38mm}@{}}
+    \toprule
+    \textbf{Work} & \textbf{What it did} & \textbf{What is missing}\\
+    \midrule
+    Passport QA (Begha et al., 2025) & 82 test queries; Recall@10 0.479 for BM25, up to 0.890 for tuned E5 & Romanized queries\\
+    Nepali IR benchmark (Acharya and Bal, 2026) & Plan for 50,000–100,000 documents & Data not released; Romanized not mentioned\\
+    Company test (nepalgetonline, 2026) & 68 questions in Devanagari and Roman & Only 88 short documents\\
+    NepaliXlit (Patel et al., 2026) & 8\% better top-1 transliteration & No search test\\
+    LipiMix (Sapkota et al., 2026) & Word error 21.9\%, against 43.7\% for NepaliXlit & No search test\\
+    \bottomrule
+  \end{tabular}
+  \vspace{2mm}
+
+  On the small company test, the best neural models score almost 1.0 even on Romanized queries. \alert{The gap may be large only for weaker systems.}
+\end{frame}
+
+\begin{frame}{No study we found covers all of these together}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{@{}L{42mm}*{5}{C{16mm}}@{}}
+    \toprule
+    & \textbf{Nepali} & \textbf{Search} & \textbf{Typed by people} & \textbf{Machine vs human} & \textbf{Fixes compared}\\
+    \midrule
+    Chava, 2026 & No & Yes & Part & No & Yes\\
+    Chari et al., 2025 & No & Yes & No & No & Part\\
+    Sequiera et al., 2015 & No & Yes & Yes & No & Yes\\
+    Polas, 2026 & No & No & Yes & Yes & No\\
+    Begha et al., 2025 & Yes & Yes & No & No & No\\
+    nepalgetonline, 2026 & Yes & Yes & Part & No & No\\
+    Sapkota et al., 2026 & Yes & No & Yes & No & No\\
+    Patel et al., 2026 & Yes & No & Yes & No & No\\
+    \midrule
+    \textbf{LipiSetu (planned)} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes}\\
+    \bottomrule
+  \end{tabular}
+  \src{``Typed by people'': were the Roman queries or texts written by people? ``Part'': machine-made then checked, or the source does not say.\\The full table has 23 studies: docs/research/gap\_report.pdf.}
+\end{frame}
+
+\begin{frame}{Six research gaps we can fill}
+  \small
+  \begin{tabular}{@{}K{6mm}L{108mm}l@{}}
+    1 & No Nepali search test of useful size has Romanized queries typed by people & RQ1\\
+    2 & Nobody has tested machine-made Roman spelling as a stand-in for people & RQ2\\
+    3 & Nobody has compared the main fixes side by side for Nepali & RQ3\\
+    4 & The effect of different people's spelling is unknown & RQ1, RQ2\\
+    5 & Better transliteration may not mean better search & RQ3\\
+    6 & Nobody has shown which spelling habits cause failures & RQ4\\
+  \end{tabular}
+  \vspace{4mm}
+
+  \textbf{What we will not claim:} that we are the first to study Romanized queries, or that we have a new method.
+  \src{``Nobody'' means that we found none up to 30 December 2026.}
+\end{frame}
+
+\begin{frame}{Architecture: the demo and the experiments share one path}
+  \begin{center}
+  \begin{tikzpicture}[>=Stealth,font=\footnotesize,
+    box/.style={draw=brand,fill=soft,rounded corners=1.5pt,align=center,minimum height=10mm,text width=22mm,inner sep=1mm},
+    plan/.style={box},
+    arr/.style={->,draw=mute,semithick}]
+    \node[box] (q) {Question in any script};
+    \node[box,right=5mm of q] (t) {Clean text,\\tag each word};
+    \node[box,above right=2mm and 5mm of t] (x) {Roman words\\to Devanagari};
+    \node[plan,right=5mm of x] (a) {\textbf{A}\\Keyword search};
+    \node[plan,below right=2mm and 5mm of t,text width=51mm] (b) {\textbf{B}\; Neural search, trained on both scripts};
+    \node[plan,right=63mm of t] (c) {\textbf{C}\; Combine both lists};
+    \node[plan,below=14mm of c] (g) {Nepali answer\\with sources};
+    \node[box,below=14mm of q,text width=51mm,anchor=north west] (w) at (q.south west) {Nepali Wikipedia: about 44,500 passages};
+    \draw[arr] (q)--(t); \draw[arr] (t)|-(x); \draw[arr] (t)|-(b);
+    \draw[arr] (x)--(a); \draw[arr] (a)-|(c); \draw[arr] (b.east)--++(2.5mm,0)|-(c.west); \draw[arr] (c)--(g);
+    \draw[arr] (w.east)-|(b.south);
+  \end{tikzpicture}
+  \end{center}
+  {\small The passages feed both A and B. If the answer generator fails, the app shows the best sentence found.}
+\end{frame}
+
+\begin{frame}{We compare three known methods}
+  \small
+  \begin{tabular}{@{}L{34mm}L{62mm}L{38mm}@{}}
+    \toprule
+    \textbf{Method} & \textbf{How it works} & \textbf{Based on}\\
+    \midrule
+    \textbf{A. Transliterate} & Change Roman words to Devanagari with IndicXlit, leave English words, then keyword search (BM25) & Madhani et al., 2023\\
+    \textbf{B. Train on both scripts} & Fine-tune multilingual-e5-small on questions shown half in Devanagari, half Romanized with spelling noise & Wang et al., 2024; Chari et al., 2025\\
+    \textbf{C. Combine} & Merge the A and B lists with reciprocal rank fusion ($k=60$) & Cormack et al., 2009\\
+    \bottomrule
+  \end{tabular}
+  \vspace{4mm}
+
+  \textbf{Baselines:} BM25 and neural models without any fix.\par\vspace{1mm}
+  \textbf{Why not train our own transformer?} With 16 days and free GPUs, it would be much weaker than a model that already knows Nepali.
+\end{frame}
+
+\begin{frame}{Data: real Wikipedia text and queries typed by people}
+  \small
+  \begin{tabular}{@{}L{36mm}L{100mm}@{}}
+    \toprule
+    \textbf{Data} & \textbf{Source and size}\\
+    \midrule
+    Passages to search & Nepali Wikipedia, 1 December 2026: about 44,500 passages from 20,600 articles (CC BY-SA)\\
+    Roman spellings & 9,988 spellings of 7,890 words, from Aksharantar and word counts in a public dataset of YouTube comments\\
+    Training pairs & 39,011 pairs built from public question-answer data; any overlap with test questions is removed first\\
+    Test questions & 100–150, chosen by the team from 206 drafts written by AI\\
+    Test queries & Typed by students and volunteers with consent; at least two Roman writers per need\\
+    Relevance scores & Judged 0, 1 or 2 by people; 20\% judged twice\\
+    \bottomrule
+  \end{tabular}
+  \vspace{3mm}
+
+  AI does not write the human test queries or judge relevance. We do not scrape social media or publish anyone's comments.
+\end{frame}
+
+\begin{frame}{Evaluation plan: five experiments}
+  \small
+  \begin{tabular}{@{}lL{76mm}L{48mm}@{}}
+    \toprule
+    & \textbf{Experiment} & \textbf{Answers}\\
+    \midrule
+    E1 & Every baseline on every query type & RQ1: size of the gap\\
+    E2 & Machine-made against human-typed queries & RQ2: is it a fair test?\\
+    E3 & Methods A, B and C against the baselines & RQ3: what helps, and its cost\\
+    E4 & Switch single parts on and off & RQ3: which part matters\\
+    E5 & Label failed queries by spelling type & RQ4: why it still fails\\
+    \bottomrule
+  \end{tabular}
+  \vspace{3mm}
+  \begin{itemize}
+    \item \textbf{Main score:} nDCG@10. Also Recall@100 and MRR@10.
+    \item \textbf{Fairness:} people judge the top 10 results of every system; test questions never appear in training.
+    \item \textbf{Statistics:} 95\% confidence intervals and paired tests. With 100–150 questions the intervals will be wide, and we will report them.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Each student is responsible for one area}
+  \begin{tabular}{@{}L{44mm}L{90mm}@{}}
+    \toprule
+    Barosh Manandhar & Research gap, literature and references\\
+    Manish Shahu & Architecture, text processing and pipeline\\
+    Bishesh Marasini & Data collection, preprocessing and benchmark data\\
+    Shova Gelal & Search methods, answers and evaluation\\
+    Bhawana Ojha & Web app, query-writing tool and deployment\\
+    \bottomrule
+  \end{tabular}
+  \vspace{4mm}
+
+  \textbf{All five students} choose the test questions from AI drafts, write queries and judge results.\par\vspace{2mm}
+  \textbf{Use of AI:} AI coding tools help write code and documents, including these slides, under our direction. We record each student's own work in Notion.
+\end{frame}
+
+\begin{frame}{Timeline to submission on 15 January 2027}
+  \small
+  \begin{tabular}{@{}>{\bfseries}p{27mm}L{108mm}@{}}
+    \toprule
+    31 December & Gap report, data formats and architecture reviewed\\
+    2–3 January & First version of the app runs; first search baselines on a sample\\
+    4–5 January & Query-writing tool live; full search and Method A working\\
+    4–8 January & \leavevmode\alert{Students and volunteers write queries}\\
+    6–10 January & Method B trained; Method C and answers with sources added\\
+    8–10 January & \leavevmode\alert{Students judge results}\\
+    11–12 January & Full evaluation and error analysis; no new features after the 12th\\
+    13–14 January & Test on a clean computer, final report and slides\\
+    15 January & Submission\\
+    \bottomrule
+  \end{tabular}
+  \vspace{3mm}
+
+  \textbf{Main risk:} the human work from 4 to 10 January. If we fall behind, we cut extra experiments first.
+\end{frame}
+
+\begin{frame}{We would like your advice on four points}
+  \begin{enumerate}
+    \item \textbf{Scope:} are the four research questions right for this project, or should we focus on fewer?
+    \item \textbf{Ethics:} do we need university approval to collect typed queries from volunteers? May we use word counts from the public YouTube comments dataset?
+    \item \textbf{Use of AI tools:} what are the rules, and how should we report it?
+    \item \textbf{Publication:} would a workshop such as CHiPSAL be a good target after submission?
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{References (1/2)}
+  \fontsize{7.5}{9.6}\selectfont
+  \setlength{\parskip}{1.1mm}
+  P. Acharya and B. K. Bal (2026). Towards Building a Standard Benchmark for Low-Resource Nepali Information Retrieval. \emph{SIGIR}.\par
+  F. L. Begha, P. Acharya and B. K. Bal (2025). Nepali Passport Question Answering: A Low-Resource Dataset for Public Service Applications. \emph{RegICON}. arXiv:2603.13320.\par
+  A. Benton, A. Gutkin, C. Kirov and B. Roark (2025). Improving Informally Romanized Language Identification. \emph{EMNLP}. arXiv:2504.21540.\par
+  A. Chari, I. Ounis and S. MacAvaney (2025). Lost in Transliteration: Bridging the Script Gap in Neural IR. \emph{SIGIR}. arXiv:2505.08411.\par
+  S. S. Chava (2026). Faithful but Wrong: Romanized Code-Mixed Queries Break Retrieval While Faithfulness Metrics Barely Move. Preprint. arXiv:2612.23682.\par
+  G. V. Cormack, C. L. A. Clarke and S. Büttcher (2009). Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods. \emph{SIGIR}.\par
+  Y. Madhani et al. (2023). Aksharantar: Open Indic-language Transliteration Datasets and Models for the Next Billion Users. \emph{Findings of EMNLP}. arXiv:2205.03018.\par
+\end{frame}
+
+\begin{frame}{References (2/2)}
+  \fontsize{7.5}{9.6}\selectfont
+  \setlength{\parskip}{1.1mm}
+  nepalgetonline (2026). NGO Nepali Cross-Script Retrieval Benchmark v1. Hugging Face, ngo-nepali-embed-v1. Not peer reviewed.\par
+  S. Patel, K. K. Dhami, N. Sherpa and S. Khadka (2026). From Romanized to Devanagari: Enhancing Nepali Sentiment Analysis with NepaliXlit. \emph{CHiPSAL}.\par
+  I. H. Polas (2026). Decision Models on Bengali: Accuracy, Calibration and Robustness to Romanization. Preprint. arXiv:2612.11745.\par
+  S. Sapkota, S. Giri, N. Ranabhat and A. Shakya (2026). LipiMix: Transliteration of Code-Mixed Romanized Nepali-English Text to Devanagari Script. \emph{SPELLL}. arXiv:2611.41692.\par
+  R. Sequiera et al. (2015). Overview of FIRE-2015 Shared Task on Mixed Script Information Retrieval. \emph{FIRE}, CEUR-WS Vol. 1587.\par
+  L. Wang et al. (2024). Multilingual E5 Text Embeddings: A Technical Report. arXiv:2402.05672.\par
+  S. Zhuang and G. Zuccon (2021). Dealing with Typos for BERT-based Passage Retrieval and Ranking. \emph{EMNLP}. arXiv:2108.12139.\par
+  \vspace{3mm}
+  All 67 sources we opened, with links and the exact numbers used, are in docs/research/papers.csv.
+\end{frame}
+
+\end{document}
