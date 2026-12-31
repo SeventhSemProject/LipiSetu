@@ -28,6 +28,7 @@
 - The 30 acceptance queries do not exist yet, so `make demo-check` still uses three examples.
 
 **Next**
+- Pull request: #21.
 - Swap in Method B when a person has trained it. Fix what the first writers report.
 
 ## 31 December 2026
