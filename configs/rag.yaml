@@ -1,4 +1,26 @@
-# Answer generation. Starting values from CLAUDE.md; Shova owns the final ones.
-generator: null        # chosen after the bake-off on 9 January; null = extractive answers
-top_k: 5
-timeout_seconds: 15    # after this, use the extractive answer
+# Answer generation. Owner: Shova. Read by lipisetu.rag.config.
+
+# Name of a generator below, or null for sentences taken from the top passage.
+# People choose it after the comparison around 9 January (ADR 0005).
+# The environment variable RAG_GENERATOR replaces this value.
+generator: null
+
+top_k: 5                  # passages shown to the generator, best first
+max_passage_chars: 1200   # longer passages are cut
+timeout_seconds: 15       # after this, the extractive answer is used
+max_answer_tokens: 256
+
+# Any server with the OpenAI chat API works: llama.cpp (llama-server), Ollama, or a paid API.
+# GENERATOR_URL replaces url, for Docker.
+generators:
+  qwen3-4b:
+    url: http://localhost:8080/v1
+    model: Qwen3-4B-Instruct-2507-Q4_K_M
+    api_key_env: null     # name of the environment variable that holds the key
+  # Not in the first plan. Fast enough without a GPU, see docs/eval/RESULTS.md.
+  gemma4-e2b:
+    url: http://localhost:8080/v1
+    model: gemma-4-E2B_q4_0-it
+    api_key_env: null
+    # Without this it writes its reasoning first, in English, and runs out of tokens.
+    extra_body: {chat_template_kwargs: {enable_thinking: false}}

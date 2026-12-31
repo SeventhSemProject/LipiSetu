@@ -1,0 +1,20 @@
+{
+  "passed": false,
+  "pairs": 39011,
+  "leaking_pairs": 406,
+  "reasons": {
+    "question similar to a test query (same script)": 203,
+    "passage is in the test pool": 198,
+    "passage has the text of a test passage": 3,
+    "question similar to a test query (any script)": 2
+  },
+  "similarity_limit": 0.9,
+  "test_queries": 1004,
+  "test_passages": 406,
+  "test_files": {
+    "data/benchmark/needs_draft.jsonl": 412,
+    "data/dev/queries.jsonl": 800,
+    "data/dev/qrels.tsv": 200
+  },
+  "test_set_is_final": false
+}
