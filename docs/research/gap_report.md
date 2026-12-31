@@ -1,7 +1,7 @@
 ---
 title: "LipiSetu research gap report"
 subtitle: "Version 1 · searching Nepali text with Romanized, Devanagari and mixed queries"
-author: "Barosh Manandhar, LipiSetu team"
+author: "Shova Gelal and Barosh Manandhar, LipiSetu team"
 date: "30 December 2026"
 lang: en
 bibliography: references.bib

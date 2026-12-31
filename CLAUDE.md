@@ -63,7 +63,7 @@ and judges relevance. Agents never pretend to be humans.
 
 | Date | Milestone | Owner |
 |---|---|---|
-| **31 Dec** | Research gap report v1 (PDF) | Barosh |
+| **31 Dec** | Research gap report v1 (PDF) | Shova, Barosh |
 | **31 Dec, first 3 hours** | `contracts/` v0 merged so everyone can code against it | Bishesh |
 | **31 Dec** | Architecture doc + diagrams + ADRs + repo skeleton + CI | Bishesh |
 | 2 Jan | Nepali Wikipedia passages normalized; sample in `data/samples/` | Bishesh |
