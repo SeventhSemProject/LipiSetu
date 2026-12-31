@@ -31,7 +31,8 @@ the page for their own part.
 
 Boxes 1 to 8 are the search website. Boxes 9 to 13 test it fairly.
 
-Bishesh builds the architecture. On top of it, Manish and Shova build the RAG, and Barosh works closely with Manish.
+Bishesh builds the architecture. On top of it, Manish and Shova, the main RAG engineers, build the RAG system.
+Barosh works closely with Manish.
 Barosh and Shova study the research gap together. Shova also proposed the
 idea and the purpose of the project.
 

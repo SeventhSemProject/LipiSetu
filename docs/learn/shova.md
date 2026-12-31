@@ -1,8 +1,8 @@
-# Shova Gelal: RAG Engineer (meaning search, joining, scoring)
+# Shova Gelal: Main RAG Engineer (meaning search, joining, scoring)
 
 Boxes on the [project map](README.md#the-parts): **4, 5 and 12, and 9 with Barosh**. Read the [shared ideas](README.md) first.
 
-Shova explains **how a computer can search by meaning**, **how two lists become one**, and **how we know which method is better**.
+Shova explains **how a computer can search by meaning**, **how two lists become one**, and **how we know which method is better**. Shova and Manish are the main engineers of the RAG.
 
 ## 1. Embedding: meaning as numbers
 

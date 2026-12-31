@@ -1,8 +1,8 @@
-# Manish Shahu: RAG part 1: read, keyword search, answer
+# Manish Shahu: Main RAG Engineer (reading, keyword search, answer)
 
 Boxes on the [project map](README.md#the-parts): **2, 3 and 6**. Read the [shared ideas](README.md) first.
 
-Manish explains **how a typed word becomes something that can be searched**, and **how matching words get points**.
+Manish explains **how a typed word becomes something that can be searched**, and **how matching words get points**. Manish and Shova are the main engineers of the RAG.
 
 ## 1. Why a computer sees different words
 
