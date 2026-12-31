@@ -25,6 +25,8 @@
 - Gemma 4 E2B answers in 3.4 s (median) on our CPU, and Qwen3-4B in 53 s. The limit is 15 s.
   Nobody has checked the quality of the answers yet.
 
+**Waiting for a merge:** pull request 20.
+
 **Blocked**
 - E1–E5: need the human queries, then judgements (8–10 January).
 - Method B results: need a person to run the notebook.
