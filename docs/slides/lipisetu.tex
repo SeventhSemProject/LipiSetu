@@ -26,8 +26,6 @@
 \setlength{\leftmargini}{1.2em}
 \renewcommand{\arraystretch}{1.25}
 \newcommand{\src}[1]{\par\vspace{1.5mm}{\scriptsize\color{mute}#1\par}}
-\newcommand{\planned}{{\color{accent}\bfseries Planned}}
-\newcommand{\built}{{\color{brand}\bfseries Built}}
 \newcolumntype{K}[1]{>{\leavevmode\bfseries\color{brand}}p{#1}}
 \newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
@@ -44,7 +42,7 @@
   \vspace{2mm}
   {\color{mute}Kathmandu University\par}
   \vspace{8mm}
-  {\color{mute}\small Literature review, architecture and progress \quad|\quad December 2026\par}
+  {\color{mute}\small Literature review, architecture and plan \quad|\quad December 2026\par}
 \end{frame}
 
 \begin{frame}{People type in Roman script, but documents are in Devanagari}
@@ -211,7 +209,7 @@
   \begin{center}
   \begin{tikzpicture}[>=Stealth,font=\footnotesize,
     box/.style={draw=brand,fill=soft,rounded corners=1.5pt,align=center,minimum height=10mm,text width=22mm,inner sep=1mm},
-    plan/.style={box,draw=accent,fill=white,dashed},
+    plan/.style={box},
     arr/.style={->,draw=mute,semithick}]
     \node[box] (q) {Question in any script};
     \node[box,right=5mm of q] (t) {Clean text,\\tag each word};
@@ -226,8 +224,7 @@
     \draw[arr] (w.east)-|(b.south);
   \end{tikzpicture}
   \end{center}
-  {\small\color{brand}\textbf{Solid}}{\small : first version built.}\quad{\small\color{accent}\textbf{Dashed}}{\small : planned.}
-  \par\vspace{1mm}{\small The passages feed both A and B. If the answer generator fails, the app shows the best sentence found.}
+  {\small The passages feed both A and B. If the answer generator fails, the app shows the best sentence found.}
 \end{frame}
 
 \begin{frame}{We compare three known methods}
@@ -249,24 +246,24 @@
 
 \begin{frame}{Data: real Wikipedia text and queries typed by people}
   \small
-  \begin{tabular}{@{}L{35mm}L{79mm}l@{}}
+  \begin{tabular}{@{}L{36mm}L{100mm}@{}}
     \toprule
-    \textbf{Data} & \textbf{Source and size} & \textbf{Status}\\
+    \textbf{Data} & \textbf{Source and size}\\
     \midrule
-    Passages to search & Nepali Wikipedia, 1 December 2026: about 44,500 passages from 20,600 articles (CC BY-SA) & \built\\
-    Roman spellings & 9,988 spellings of 7,890 words from public data; Reddit only if its official API is approved & \built\\
-    Training pairs & 39,011 public pairs; test overlap not yet checked & \built\\
-    Test questions & 206 drafts written by AI; the team will choose 100–150 & Drafted\\
-    Test queries & Typed by students and volunteers with consent; at least two Roman writers per need & \planned\\
-    Relevance scores & Judged 0, 1 or 2 by people; 20\% judged twice & \planned\\
+    Passages to search & Nepali Wikipedia, 1 December 2026: about 44,500 passages from 20,600 articles (CC BY-SA)\\
+    Roman spellings & 9,988 spellings of 7,890 words, from Aksharantar and word counts in a public dataset of YouTube comments\\
+    Training pairs & 39,011 pairs built from public question-answer data; any overlap with test questions is removed first\\
+    Test questions & 100–150, chosen by the team from 206 drafts written by AI\\
+    Test queries & Typed by students and volunteers with consent; at least two Roman writers per need\\
+    Relevance scores & Judged 0, 1 or 2 by people; 20\% judged twice\\
     \bottomrule
   \end{tabular}
   \vspace{3mm}
 
-  AI does not write the human test queries or judge relevance. We store no usernames and do not scrape social media.
+  AI does not write the human test queries or judge relevance. We do not scrape social media or publish anyone's comments.
 \end{frame}
 
-\begin{frame}{Evaluation plan (no search experiments run yet)}
+\begin{frame}{Evaluation plan: five experiments}
   \small
   \begin{tabular}{@{}lL{76mm}L{48mm}@{}}
     \toprule
@@ -285,41 +282,6 @@
     \item \textbf{Fairness:} people judge the top 10 results of every system; test questions never appear in training.
     \item \textbf{Statistics:} 95\% confidence intervals and paired tests. With 100–150 questions the intervals will be wide, and we will report them.
   \end{itemize}
-\end{frame}
-
-\begin{frame}{Progress: the foundation is built, search comes next}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.47\textwidth}
-      \textbf{\color{brand}First version built, in team review}
-      \begin{itemize}
-        \item Research gap report
-        \item Architecture and shared data formats
-        \item Nepali text cleaning and word tagging
-        \item Roman to Devanagari conversion
-        \item Wikipedia passages
-      \end{itemize}
-      \vspace{2mm}
-      \textbf{\color{accent}Not started}
-      \begin{itemize}
-        \item Search methods and evaluation
-        \item Web app and query-writing tool
-        \item Human queries and judgements
-      \end{itemize}
-    \end{column}
-    \begin{column}{0.49\textwidth}
-      \textbf{First component tests}\par\vspace{1mm}
-      \small
-      \begin{tabular}{@{}L{50mm}r@{}}
-        \toprule
-        Romanized Nepali words recognised & 93.5\%\\
-        English words recognised & 96.3\%\\
-        Correct Devanagari word first & 71.5\%\\
-        Correct word in the top 3 & 85.2\%\\
-        \bottomrule
-      \end{tabular}
-      \src{Single words from public data, without context: 2,079 Romanized Nepali, 1,940 English and 4,101 transliteration test words. These say nothing yet about search quality.}
-    \end{column}
-  \end{columns}
 \end{frame}
 
 \begin{frame}{Each student is responsible for one area}
@@ -361,7 +323,7 @@
 \begin{frame}{We would like your advice on four points}
   \begin{enumerate}
     \item \textbf{Scope:} are the four research questions right for this project, or should we focus on fewer?
-    \item \textbf{Ethics:} do we need university approval to collect typed queries from volunteers? Writing starts on 4 January.
+    \item \textbf{Ethics:} do we need university approval to collect typed queries from volunteers? May we use word counts from the public YouTube comments dataset?
     \item \textbf{Use of AI tools:} what are the rules, and how should we report it?
     \item \textbf{Publication:} would a workshop such as CHiPSAL be a good target after submission?
   \end{enumerate}
