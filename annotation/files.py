@@ -111,7 +111,13 @@ EXPORTS = {
 
 
 def export(store: Store, folder: Path) -> list[str]:
-    """Write the files the benchmark scripts read. qrels.tsv is left to those scripts."""
+    """Write the files the benchmark scripts read. qrels.tsv is left to those scripts.
+
+    With an empty database it writes nothing, so a demo on another computer cannot replace the
+    real files with empty ones.
+    """
+    if not store.queries() and not store.judgements():
+        return []
     folder.mkdir(parents=True, exist_ok=True)
     for name, make in EXPORTS.items():
         temporary = folder / f".{name}.tmp"

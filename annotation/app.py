@@ -109,8 +109,8 @@ async def export_every_night(store: Store, folder: Path) -> None:
             next_run += timedelta(days=1)
         await asyncio.sleep((next_run - now).total_seconds())
         try:
-            await asyncio.to_thread(files.export, store, folder)
-            log.info("nightly export written to %s", folder)
+            written = await asyncio.to_thread(files.export, store, folder)
+            log.info("nightly export to %s: %s", folder, written or "nothing to write")
         except Exception:
             log.exception("the nightly export failed")
 
@@ -278,7 +278,8 @@ def create_app() -> FastAPI:
     @app.post("/api/admin/export", dependencies=AdminOnly)
     def export() -> dict:
         try:
-            return {"message": "Written: " + ", ".join(files.export(store, folder))}
+            written = files.export(store, folder)
+            return {"message": "Written: " + (", ".join(written) or "nothing, no work yet")}
         except OSError as exc:
             raise HTTPException(500, f"Cannot write to {folder}: {exc.strerror}") from exc
 

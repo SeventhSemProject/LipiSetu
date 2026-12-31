@@ -183,6 +183,12 @@ def test_loading_again_keeps_finished_work(app, admin, folder):
     assert tasks == {("n1", "dev"): "नेपाल", ("n2", "dev"): None}
 
 
+def test_an_empty_database_does_not_replace_exported_files(admin, folder):
+    (folder / "human_queries.jsonl").write_text("real work\n", encoding="utf-8")
+    assert "nothing" in admin.post("/api/admin/export").json()["message"]
+    assert (folder / "human_queries.jsonl").read_text(encoding="utf-8") == "real work\n"
+
+
 def test_a_bad_file_changes_nothing(admin, folder):
     write_table(folder / "writer_plan.tsv", ("need_id", "form", "writer_id"), [("n9", "dev", "w1")])
     answer = admin.post("/api/admin/load")

@@ -11,6 +11,8 @@
 - Annotation tool: invite code, consent, query writing, judging, admin page, exports, kappa,
   settling disagreements, and deleting one's own data.
 - `docker-compose.yml` for all three. How to run and deploy: `deploy/README.md`.
+- Pull request: #17. CI passes. The Docker demo also runs on Manish's PC, and passes `demo-check`
+  with the three example queries (the team's 30 acceptance queries do not exist yet).
 
 **Known limits**
 - Search is in mock mode: 500 sample passages and a stand-in retriever. The web app says so.
