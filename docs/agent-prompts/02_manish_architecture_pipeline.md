@@ -1,5 +1,8 @@
 # Agent prompt — Manish (architecture and pipeline)
 
+> **Areas changed on 31 December 2026.** You now own RAG part 1: text and query processing, BM25, Method A and answers. Architecture, contracts, the engine, orchestration and CI moved to Bishesh. BM25 and answer generation came from Shova: their details are in `04_shova_rag_eval.md`. If this file and the table in
+> `CLAUDE.md` section 2 disagree, follow the table.
+
 Paste everything below into a new Claude Code session opened in Manish's worktree.
 
 ---

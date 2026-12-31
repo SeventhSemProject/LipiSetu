@@ -1,5 +1,8 @@
 # Agent prompt — Bhawana (backend, frontend and annotation tool)
 
+> **Areas changed on 31 December 2026.** You now also own the test set: needs, the writer plan, judging pools and final benchmark files. Their details are in `03_bishesh_data.md`. People still choose the needs, write the queries and judge the results. If this file and the table in
+> `CLAUDE.md` section 2 disagree, follow the table.
+
 Paste everything below into a new Claude Code session opened in Bhawana's worktree.
 
 ---

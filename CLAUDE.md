@@ -41,11 +41,15 @@ benchmark, an evaluation report and a research-gap report.
 
 | Agent | Owns | Top-level folders they write |
 |---|---|---|
-| **Barosh** | Research gap analysis, literature, final paper references | `docs/research/` |
-| **Manish** | Architecture, contracts, text processing, query pipeline, orchestration, CI | `docs/architecture/`, `contracts/`, `lipisetu/contracts/`, `lipisetu/text/`, `lipisetu/query/`, `lipisetu/pipeline/`, `configs/`, `Makefile`, `.github/` |
-| **Bishesh** | Data collection, preprocessing, synthetic romanization, noise generator, training pairs, benchmark data assembly | `lipisetu/data/`, `scripts/data/`, `data/` (gitignored except `data/samples/`), `docs/data/` |
-| **Shova** | Retrieval (BM25, dense, fine-tuning, fusion), RAG generation, evaluation harness, benchmark runs | `lipisetu/retrieval/`, `lipisetu/rag/`, `lipisetu/eval/`, `notebooks/`, `results/`, `docs/eval/` |
-| **Bhawana** | Backend API, frontend app, annotation tool for human query writing and relevance judging, deployment | `backend/`, `frontend/`, `annotation/`, `deploy/`, `docker-compose.yml` |
+| **Barosh** | Research gap analysis, literature, final paper references, answers from the public volunteer form (shared by hand by the student), error study for RQ4 | `docs/research/` |
+| **Manish** | RAG part 1: text processing, query processing, BM25, Method A, answers | `lipisetu/text/`, `lipisetu/query/`, `lipisetu/rag/`, `lipisetu/retrieval/bm25.py` and `analyzers.py`, `scripts/text/`, `configs/query.yaml`, `configs/rag.yaml` |
+| **Bishesh** | Architecture, contracts, engine and orchestration, CI, data collection and preprocessing, synthetic romanization, noise generator | `docs/architecture/`, `contracts/`, `lipisetu/contracts/`, `lipisetu/pipeline/`, `lipisetu/data/`, `scripts/data/`, `data/` (gitignored except `data/samples/`), `docs/data/`, other `configs/`, `Makefile`, `.github/` |
+| **Shova** | RAG part 2: dense retrieval, Method B with its training pairs and leakage check, fusion (Method C), evaluation harness, benchmark runs | `lipisetu/retrieval/` (except Manish's two files), `lipisetu/eval/`, `lipisetu/data/training.py`, `scripts/data/build_train_pairs.py`, `scripts/train_method_b.py`, `configs/retrieval.yaml`, `notebooks/`, `results/`, `docs/eval/` |
+| **Bhawana** | Backend API, frontend app, annotation tool, deployment, and the test set: needs, writer plan, judging pools, final benchmark files | `backend/`, `frontend/`, `annotation/`, `deploy/`, `docker-compose.yml`, `data/benchmark/`, `lipisetu/data/benchmark.py`, `docs/data/BENCHMARK_PLAN.md`, and in `scripts/data/`: `assign_writers.py`, `build_needs_draft.py`, `sample_need_sources.py`, `build_pools.py`, `export_benchmark.py` |
+
+These areas were divided again on 31 December 2026. Work before that date keeps its original
+author in the git history, and older status files use the old areas. A file named here for one
+person belongs to that person, even inside another person's folder.
 
 **Rule of ownership:** only edit files inside your own folders. If you need a change in
 someone else's folder, open a GitHub issue labelled `needs:<name>` (use `gh issue create`)
@@ -60,18 +64,19 @@ and judges relevance. Agents never pretend to be humans.
 | Date | Milestone | Owner |
 |---|---|---|
 | **31 Dec** | Research gap report v1 (PDF) | Barosh |
-| **31 Dec, first 3 hours** | `contracts/` v0 merged so everyone can code against it | Manish |
-| **31 Dec** | Architecture doc + diagrams + ADRs + repo skeleton + CI | Manish |
+| **31 Dec, first 3 hours** | `contracts/` v0 merged so everyone can code against it | Bishesh |
+| **31 Dec** | Architecture doc + diagrams + ADRs + repo skeleton + CI | Bishesh |
 | 2 Jan | Nepali Wikipedia passages normalized; sample in `data/samples/` | Bishesh |
-| 3 Jan | BM25 + dense baselines run end to end on the sample | Shova |
+| 3 Jan | BM25 + dense baselines run end to end on the sample | Manish / Shova |
 | 4 Jan | Annotation tool live; humans start writing queries | Bhawana |
+| 1–10 Jan | Volunteers fill in the public form, after the supervisor agrees | Barosh |
 | 4 Jan | Full corpus indexed; synthetic romanization + noise generator done | Bishesh / Shova |
 | 5–8 Jan | Humans write queries (Devanagari, ≥2 Romanized writers, code-mixed) | Team |
-| 6 Jan | Method B training data ready; human runs fine-tuning on Kaggle/Colab | Bishesh / Shova |
-| 8–10 Jan | Pooling + human relevance judging | Shova / Team |
-| 10 Jan | Demo app connected to real pipeline | Bhawana / Manish |
+| 6 Jan | Method B training data ready; human runs fine-tuning on Kaggle/Colab | Shova |
+| 8–10 Jan | Pooling + human relevance judging | Bhawana / Team |
+| 10 Jan | Demo app connected to real pipeline | Bhawana / Bishesh |
 | 11–12 Jan | Full evaluation E1–E5, error analysis | Shova / Barosh |
-| 13 Jan | Integration freeze, end-to-end `make all` passes | Manish |
+| 13 Jan | Integration freeze, end-to-end `make all` passes | Bishesh |
 | 14 Jan | Final report, results tables, slides updated | All |
 | **15 Jan** | Submission | Team |
 
@@ -88,15 +93,15 @@ that true; CI runs `make demo-check` and blocks merges that break it.
 
 | Date | What the demo can do on `main` | Owners |
 |---|---|---|
-| 2 Jan | **Walking skeleton:** UI → API → query processor → mock retriever → mock answer, all contract-valid, in Docker | Bhawana, Manish |
-| 4 Jan | Real BM25 over real Nepali Wikipedia passages; Devanagari queries work | Bishesh, Shova |
-| 5 Jan | Method A live: Romanized and code-mixed queries are transliterated and searched | Manish, Shova |
+| 2 Jan | **Walking skeleton:** UI → API → query processor → mock retriever → mock answer, all contract-valid, in Docker | Bhawana, Bishesh |
+| 4 Jan | Real BM25 over real Nepali Wikipedia passages; Devanagari queries work | Bishesh, Manish |
+| 5 Jan | Method A live: Romanized and code-mixed queries are transliterated and searched | Manish |
 | 7 Jan | Dense retrieval (base multilingual-e5) + RRF fusion live; method selector in UI | Shova, Bhawana |
-| 9 Jan | RAG answers in Nepali with citations; fallback to passages if the generator fails | Shova |
+| 9 Jan | RAG answers in Nepali with citations; fallback to passages if the generator fails | Manish |
 | 10 Jan | Fine-tuned Method B model swapped in (if the GPU run succeeded) | Shova |
 | 11 Jan | Compare view, about page with real results, latency under 2 s for search | Bhawana |
 | **12 Jan** | **Feature freeze.** Only bug fixes after this | All |
-| 13 Jan | Clean-machine test: fresh clone → `make all` → `docker compose up` works first time | Manish |
+| 13 Jan | Clean-machine test: fresh clone → `make all` → `docker compose up` works first time | Bishesh |
 | 14 Jan | Release `v1.0` tag, demo video, final report | All |
 | 15 Jan | Submit. 14 Jan evening is the real deadline; 15 Jan is buffer | Team |
 
@@ -113,7 +118,7 @@ that true; CI runs `make demo-check` and blocks merges that break it.
 Cut from P2 upward. Never cut P0. If a P0 item is at risk, say so in your status file
 and on Notion the same day, and the team re-plans.
 
-**Acceptance test (`make demo-check`, owned by Manish, data from Bishesh):**
+**Acceptance test (`make demo-check`, owned by Bishesh, queries collected by Manish):**
 30 fixed queries (10 Devanagari, 10 Romanized, 10 code-mixed, written by the team, kept
 in `tests/acceptance/queries.jsonl`, never used for tuning). For each, the API returns
 results within 2 s, valid against the contract, and `/ask` returns an answer or a clean
@@ -158,7 +163,7 @@ Notion Daily Log.
 
 ## 5. Shared conventions
 
-### Stack (defaults; Manish may change them only via an ADR on day 1)
+### Stack (defaults; Bishesh may change them only via an ADR on day 1)
 - Python 3.11, `uv` for environments, package name `lipisetu`, `ruff` + `pytest`.
 - Unicode: always NFC; Nepali-specific rules in `lipisetu/text/normalize.py` (Manish).
   **Everyone imports this one normalizer.** Never write your own.
@@ -168,14 +173,14 @@ Notion Daily Log.
 - Synthetic romanization: `indic-transliteration` (ITRANS, lowercased) and `uroman`.
 - Backend: FastAPI. Frontend: React + Vite + TypeScript + Tailwind. Docker Compose.
 - Generator LLM for RAG: a ~4B model run locally in 4-bit (candidates: Qwen3-4B-Instruct,
-  community qwen3-4b-nepali, Gemma 3 4B), configurable in `configs/rag.yaml`. Shova picks
+  community qwen3-4b-nepali, Gemma 3 4B), configurable in `configs/rag.yaml`. Manish picks
   the default after a 20-question dev-split bake-off and records why. Answers are always
   Devanagari; an extractive fallback keeps the demo working if generation fails.
 - GPU work: agents write scripts/notebooks; a human runs them on Kaggle or Colab and
   pushes the model to Hugging Face Hub. Agents never claim a GPU run happened until the
   human reports the result.
 
-### Data contracts (Manish defines; JSON Schema in `contracts/`, pydantic in `lipisetu/contracts/`)
+### Data contracts (Bishesh defines; JSON Schema in `contracts/`, pydantic in `lipisetu/contracts/`)
 - `passages.jsonl` — `{pid, title, text, url, wiki_revid, n_words}`
 - `needs.jsonl` — `{need_id, description_np, description_en, source_pid, topic}`
 - `queries.jsonl` — `{qid, need_id, form, writer_id, text, source, created_at}` where
@@ -190,7 +195,7 @@ Notion Daily Log.
   results[...]}` where `answer` is always Devanagari, `answer_romanized` is a rule-based
   copy (no LLM) and `answer_type ∈ {generated, extractive}`.
 
-Changing a contract after 31 Dec needs a PR by Manish, a version bump, and a note in
+Changing a contract after 31 Dec needs a PR by Bishesh, a version bump, and a note in
 `docs/architecture/CHANGELOG.md`.
 
 ### Git workflow

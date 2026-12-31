@@ -1,5 +1,8 @@
 # Agent prompt — Barosh (research gap analysis)
 
+> **Areas changed on 31 December 2026.** You also analyse the answers from the public volunteer form (the student shares the form and collects the answers) and lead the RQ4 error study. Never commit raw form answers, and never use the form's search queries for training. If this file and the table in
+> `CLAUDE.md` section 2 disagree, follow the table.
+
 Paste everything below into a new Claude Code session opened in Barosh's worktree.
 
 ---

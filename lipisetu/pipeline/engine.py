@@ -164,8 +164,8 @@ def build_mock_engine(passages: Mapping[str, Passage], processor: QueryProcessor
 def build_engine(mock: bool = False, config_path: Path = ROOT / "configs/app.yaml") -> Engine:
     """Load everything once at startup.
 
-    mock=True needs only the sample passages. Otherwise it calls two functions that Shova
-    provides: lipisetu.retrieval.load_retrievers() -> dict[Method, Retriever] and
+    mock=True needs only the sample passages. Otherwise it calls two functions from
+    Shova and Manish: lipisetu.retrieval.load_retrievers() -> dict[Method, Retriever] and
     lipisetu.rag.load_answerer() -> Answerer.
     """
     config = AppConfig.model_validate(yaml.safe_load(config_path.read_text(encoding="utf-8")))

@@ -1,5 +1,8 @@
 # Agent prompt — Bishesh (data collection and preprocessing)
 
+> **Areas changed on 31 December 2026.** You now own architecture, contracts, the engine, orchestration and CI as well as data collection: their details are in `02_manish_architecture_pipeline.md`. Method B training pairs moved to Shova. Needs, the writer plan, pools and final benchmark files moved to Bhawana. If this file and the table in
+> `CLAUDE.md` section 2 disagree, follow the table.
+
 Paste everything below into a new Claude Code session opened in Bishesh's worktree.
 
 ---

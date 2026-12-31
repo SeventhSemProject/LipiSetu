@@ -9,7 +9,7 @@ How LipiSetu-Bench v0 is made, step by step. Files are in `data/benchmark/`.
 | 3. Plan the writers | Script | `needs.jsonl` | `writer_plan.tsv` |
 | 4. Write queries | **People** | Plan, Nepali descriptions | `human_queries.jsonl` |
 | 5. Add synthetic forms | Script | Human queries | `queries.jsonl` |
-| 6. Merge pools | Script | Runs from Shova | `judging_tasks.tsv` |
+| 6. Merge pools | Script | Runs from Manish and Shova | `judging_tasks.tsv` |
 | 7. Judge passages 0, 1 or 2 | **People** | Tasks | `judgements.tsv` |
 | 8. Settle disagreements | **People** | Printed list | `settled.tsv` |
 | 9. Export | Script | Judgements | `qrels.tsv`, kappa |

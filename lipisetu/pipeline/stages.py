@@ -32,10 +32,10 @@ STAGES: dict[str, tuple[Step, ...]] = {
         Step("Bishesh", "scripts/data/sample_passages.py"),
     ),
     "index": (
-        Step("Manish", "lipisetu/pipeline/build_word_counts.py", (PASSAGES, WORD_COUNTS)),
+        Step("Bishesh", "lipisetu/pipeline/build_word_counts.py", (PASSAGES, WORD_COUNTS)),
         Step("Shova", "lipisetu/retrieval/build_index.py"),
     ),
-    "train-data": (Step("Bishesh", "scripts/data/build_train_pairs.py"),),
+    "train-data": (Step("Shova", "scripts/data/build_train_pairs.py"),),
     "baselines": (Step("Shova", "lipisetu/eval/run.py", ("baselines",)),),
     "methods": (Step("Shova", "lipisetu/eval/run.py", ("methods",)),),
     "eval": (Step("Shova", "lipisetu/eval/report.py"),),

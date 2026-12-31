@@ -1,5 +1,8 @@
 # Agent prompt — Shova (retrieval, RAG and evaluation)
 
+> **Areas changed on 31 December 2026.** You now own RAG part 2: dense retrieval, Method B, fusion, evaluation, and also the training pairs (details in `03_bishesh_data.md`). BM25, Method A and answer generation moved to Manish. Judging pools moved to Bhawana. If this file and the table in
+> `CLAUDE.md` section 2 disagree, follow the table.
+
 Paste everything below into a new Claude Code session opened in Shova's worktree.
 
 ---
