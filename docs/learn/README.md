@@ -8,7 +8,7 @@ the page for their own part.
 | [Barosh](barosh.md) | Research gap, benchmark, typing by people and by machine, consent, why searches fail |
 | [Manish](manish.md) | Cleaning text, script of each word, transliteration, BM25, 4-letter pieces, RAG |
 | [Bishesh](bishesh.md) | Architecture, engine, contracts, passages, spelling noise, Docker and CI |
-| [Shova](shova.md) | Embeddings, fine-tuning, leakage, joining lists, nDCG, statistics |
+| [Shova](shova.md) | Idea, gap and purpose, embeddings, fine-tuning, leakage, joining lists, nDCG, statistics |
 | [Bhawana](bhawana.md) | Frontend, backend and API, one search step by step, database, test set, judging, kappa |
 
 ## The parts
@@ -23,13 +23,17 @@ the page for their own part.
 | 6 | Answer | Manish |
 | 7 | Wikipedia passages | Bishesh |
 | 8 | Engine, which connects every step | Bishesh |
-| 9 | Research | Barosh |
+| 9 | Research | Barosh, Shova |
 | 10 | Public form | Barosh |
 | 11 | Test set | Bhawana |
 | 12 | Scoring | Shova |
 | 13 | Why it failed | Barosh |
 
 Boxes 1 to 8 are the search website. Boxes 9 to 13 test it fairly.
+
+Bishesh builds the architecture. On top of it, Manish and Shova build the RAG, and Barosh works closely with Manish.
+Barosh and Shova study the research gap together. Shova also proposed the
+idea and the purpose of the project.
 
 ## The script gap
 

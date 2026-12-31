@@ -1,6 +1,6 @@
-# Shova Gelal: RAG part 2: meaning search, joining, scoring
+# Shova Gelal: RAG Engineer (meaning search, joining, scoring)
 
-Boxes on the [project map](README.md#the-parts): **4, 5 and 12**. Read the [shared ideas](README.md) first.
+Boxes on the [project map](README.md#the-parts): **4, 5 and 12, and 9 with Barosh**. Read the [shared ideas](README.md) first.
 
 Shova explains **how a computer can search by meaning**, **how two lists become one**, and **how we know which method is better**.
 
@@ -119,6 +119,18 @@ Imagine that Method A gets 0.62 and Method C gets 0.64. With only 100 questions,
 **In our project:** We will report these with every final score. The numbers above are invented.
 
 **Remember:** “Not significant” does not mean “equal”. It means our test cannot show a difference.
+
+## 10. Why this project exists: idea, gap and purpose
+
+Shova works with Manish on the RAG and with Barosh on the research gap. Shova also proposed the idea and the purpose of LipiSetu. The idea, the gap and the purpose are three different things. Learn to explain each one.
+
+| Word | Question | Our answer |
+|---|---|---|
+| Idea | What do we make? | A search that finds Nepali pages when you type in Devanagari, in Roman or mixed with English |
+| Gap | What is missing today? | No Nepali search test of useful size has Roman queries typed by real people |
+| Purpose | Why does it matter? | People can find Nepali information in the way they already type, and we learn which method works best |
+
+**Remember:** Others have studied Roman queries in other languages. Say “**as far as we found**”, not “we are the first”. Barosh’s part explains the gap in more detail.
 
 ## Practice questions
 
