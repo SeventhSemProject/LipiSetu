@@ -1,0 +1,64 @@
+# docker compose up --build
+#   web app          http://localhost:3000
+#   API              http://localhost:8000/docs
+#   annotation tool  http://localhost:8100   (admin page: set ADMIN_PASSWORD in .env)
+name: lipisetu
+
+x-python: &python
+  build:
+    context: .
+    dockerfile: deploy/python.Dockerfile
+    args:
+      EXTRAS: ${EXTRAS:---extra api}
+  image: lipisetu-python
+  restart: unless-stopped
+
+services:
+  backend:
+    <<: *python
+    command: uvicorn --factory backend.app:create_app --host 0.0.0.0 --port 8000
+    environment:
+      # 1: sample passages and stand-in search. 0: the real indexes from `make data index`.
+      MOCK: ${MOCK:-1}
+    ports: ["8000:8000"]
+    volumes:
+      - ./data/corpus:/app/data/corpus:ro
+      - ./models:/app/models:ro
+      - ./results:/app/results:ro
+    healthcheck: &health
+      test: [CMD, python, -c, "import urllib.request as u; u.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 120s
+
+  frontend:
+    build: frontend
+    restart: unless-stopped
+    ports: ["3000:80"]
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, "http://127.0.0.1/"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  annotation:
+    <<: *python
+    command: uvicorn --factory annotation.app:create_app --host 0.0.0.0 --port 8100
+    environment:
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ANNOTATION_DB: /state/annotation.db
+    ports: ["8100:8100"]
+    volumes:
+      - annotation:/state
+      - ./data/benchmark:/app/data/benchmark
+      - ./data/corpus:/app/data/corpus:ro
+    healthcheck:
+      <<: *health
+      test: [CMD, python, -c, "import urllib.request as u; u.urlopen('http://localhost:8100/health')"]
+
+volumes:
+  annotation:

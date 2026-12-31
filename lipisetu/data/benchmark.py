@@ -5,7 +5,6 @@ from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 
 from lipisetu.contracts import Query
-from lipisetu.data.romanize import ROMANIZERS
 
 # Every need gets these. Four different people, so nobody sees their own wording twice.
 WRITER_FORMS = ("dev", "rom_human", "rom_human", "codemix")
@@ -35,6 +34,8 @@ def assign_writers(
 
 def synthetic_queries(queries: Iterable[Query]) -> list[Query]:
     """The ITRANS and uroman versions of every human Devanagari query."""
+    from lipisetu.data.romanize import ROMANIZERS  # needs the `data` packages
+
     return [
         Query(
             qid=f"{query.qid}-{form.removeprefix('rom_')}",

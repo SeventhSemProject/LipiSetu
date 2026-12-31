@@ -1,0 +1,33 @@
+@import "tailwindcss";
+@import "@fontsource-variable/noto-sans-devanagari";
+
+@theme {
+  --font-sans: "Noto Sans Devanagari Variable", "Noto Sans", system-ui, sans-serif;
+  --color-page: #f3f6f9;
+  --color-ink: #17212f;
+  --color-soft: #536173;
+  --color-line: #d3dae3;
+  /* One colour per script, used the same way everywhere. */
+  --color-dev: #1f4fa3;
+  --color-rom: #b3213c;
+  --color-eng: #1b6e53;
+}
+
+@layer base {
+  body {
+    @apply bg-page text-ink leading-relaxed;
+  }
+  a {
+    @apply text-dev underline underline-offset-2;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid #e0a100;
+    outline-offset: 2px;
+  }
+  mark {
+    @apply bg-amber-200/70 text-inherit rounded-sm;
+  }
+}

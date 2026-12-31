@@ -1,0 +1,10 @@
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!configs
+!lipisetu
+!backend
+!annotation
+!data/samples
+**/__pycache__

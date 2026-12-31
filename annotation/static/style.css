@@ -1,0 +1,189 @@
+:root {
+  --ink: #17212f;
+  --soft: #596779;
+  --line: #d3dae3;
+  --page: #f3f6f9;
+  --card: #ffffff;
+  --blue: #1f4fa3;
+  --red: #b3213c;
+  font-family: "Noto Sans Devanagari", "Noto Sans", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--page);
+  line-height: 1.6;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0 auto;
+  max-width: 38rem;
+  padding: 0 1rem 2rem;
+}
+body.wide {
+  max-width: 64rem;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.8rem 0;
+  color: var(--soft);
+}
+header strong {
+  color: var(--blue);
+}
+main:focus {
+  outline: none;
+}
+h1 {
+  font-size: 1.35rem;
+  line-height: 1.4;
+  margin: 0.5rem 0;
+}
+h2 {
+  font-size: 1.05rem;
+  margin: 1.8rem 0 0.4rem;
+}
+.en {
+  color: var(--soft);
+  font-size: 0.9rem;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 0.8rem 0;
+}
+.need {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+}
+.passage h2 {
+  margin-top: 0;
+}
+.passage {
+  max-height: 45vh;
+  overflow-y: auto;
+}
+label {
+  display: block;
+  margin: 0.8rem 0;
+}
+input,
+textarea,
+select {
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.7rem;
+  /* Below 16px, phones zoom in when the field is selected. */
+  font: inherit;
+  font-size: 1.1rem;
+  color: inherit;
+  background: var(--card);
+  border: 1px solid #8593a5;
+  border-radius: 6px;
+}
+input[type="checkbox"] {
+  display: inline;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0 0.5rem 0 0;
+  vertical-align: middle;
+}
+button {
+  font: inherit;
+  min-height: 2.9rem;
+  padding: 0.5rem 1rem;
+  color: var(--blue);
+  background: var(--card);
+  border: 1px solid var(--blue);
+  border-radius: 6px;
+  cursor: pointer;
+}
+button.main {
+  color: #fff;
+  background: var(--blue);
+}
+button.chosen {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+button.quiet {
+  border-color: transparent;
+  background: none;
+}
+button.danger {
+  color: var(--red);
+  border-color: var(--red);
+}
+button:disabled {
+  opacity: 0.5;
+}
+:focus-visible {
+  outline: 3px solid #e0a100;
+  outline-offset: 2px;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+.row.fill > * {
+  flex: 1 1 8rem;
+}
+.grades {
+  position: sticky;
+  bottom: 0;
+  padding: 0.6rem 0;
+  background: var(--page);
+}
+.grades button {
+  flex-basis: 5rem;
+  padding: 0.5rem 0.6rem;
+  text-align: left;
+  line-height: 1.35;
+}
+progress {
+  width: 100%;
+  accent-color: var(--blue);
+}
+/* Stays in view above a phone keyboard. */
+#message {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 0.5rem 0;
+  color: var(--red);
+  background: var(--page);
+  font-weight: 600;
+}
+#message:empty {
+  display: none;
+}
+ul.card {
+  padding-left: 2rem;
+}
+li + li {
+  margin-top: 0.8rem;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.95rem;
+}
+th,
+td {
+  text-align: left;
+  padding: 0.35rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+.scroll {
+  overflow-x: auto;
+}
+code {
+  font-size: 1.15rem;
+}
