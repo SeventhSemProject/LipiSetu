@@ -19,7 +19,7 @@ make help              # all other commands
 You need Docker with Compose. No GPU is needed.
 
 ```bash
-docker compose up --build      # the first build downloads a few hundred MB
+docker compose up --build      # the first build downloads about 1 GB
 ```
 
 | What | Address |
@@ -28,9 +28,12 @@ docker compose up --build      # the first build downloads a few hundred MB
 | API, with its documentation | http://localhost:8000/docs |
 | Annotation tool | http://localhost:8100 |
 
-The demo starts in mock mode: a stand-in search over 500 sample passages. For the real indexes,
-run `make data index` first, then `MOCK=0 docker compose up --build`. Check a running demo with
-`make demo-check`. More settings, and how to run the annotation tool: `deploy/README.md`.
+The demo searches all 44,490 passages. They are not in git, so copy them from a teammate or build
+them with `make setup data index` first. To try it without them, run
+`MOCK=1 docker compose up --build`.
+
+**Step by step for the team's Windows PC:** `deploy/README.md`. It also covers the settings and the
+annotation tool. Check a running demo with `make demo-check`.
 
 How the parts fit together: `docs/architecture/ARCHITECTURE.md`. File and API formats:
 `contracts/README.md`.

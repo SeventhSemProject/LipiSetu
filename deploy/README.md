@@ -1,28 +1,107 @@
-# Running and deploying
+# Running the demo
 
-`docker compose up --build` starts three services from the repo root:
+## On this Windows PC
+
+The project and Docker live inside Ubuntu (WSL) on this PC. The search data and the built demo are
+already there.
+
+**Start**
+1. Open the Windows Start menu, type `Ubuntu`, and open it. A black window appears.
+2. Copy these two lines into it, one at a time, and press Enter after each:
+   ```bash
+   cd ~/projects/LipiSetu-bhawana
+   docker compose up -d --wait
+   ```
+3. Wait until every line says `Healthy`. This takes about a minute, and longer after the PC was
+   restarted.
+4. Open **http://localhost:3000** in your normal Windows browser (Chrome, Edge or Firefox).
+5. Keep the Ubuntu window open while you use the demo. Windows may stop Ubuntu when its last
+   window closes.
+
+**Use:** type a question, or press one of the examples. Try the same question in *Compare*.
+
+**Stop:** in the Ubuntu window, in the same folder:
+```bash
+docker compose down
+```
+Never add `-v` to this command: that deletes what writers entered in the annotation tool.
+
+**If something goes wrong**
+
+| What you see | What to do |
+|---|---|
+| The browser says it cannot connect | Look at `docker compose ps`. All three lines must say `healthy`. If the list is empty, start again from step 2 |
+| `Cannot connect to the Docker daemon` | Close all Ubuntu windows, wait ten seconds, open Ubuntu again |
+| `The search data is missing` | You are in a folder without the data. See "Search data" below |
+| `port is already allocated` | The demo is already running, perhaps from another folder. Just open the page |
+| The page shows a yellow "Demo mode" line | It was started with `MOCK=1`. Stop it and start again without it |
+| Anything else | `docker compose logs backend` shows the last messages. Send them to Bhawana |
+
+After new code was merged, add `--build` once: `docker compose up -d --build --wait`.
+
+## Search data
+
+The passages and indexes are too big for git. The demo needs these files:
+
+| Folder | What | Size |
+|---|---|---|
+| `data/corpus/` | All 44,490 passages | 112 MB |
+| `models/index/`, `models/cache/`, `models/vocab/` | BM25 indexes, passage vectors, word counts | 307 MB |
+
+Copy them from a folder on this PC that has them. This never changes the original:
+```bash
+cp -rn ~/projects/LipiSetu-bhawana/data/corpus/. data/corpus/
+cp -rn ~/projects/LipiSetu-bhawana/models/. models/
+```
+On another computer, build them with `make setup data index`. That downloads the Wikipedia dump and
+takes much longer.
+
+To try the demo without any data: `MOCK=1 docker compose up --build`. It searches 500 sample
+passages with a simple stand-in, and the page says so.
+
+## Services and settings
 
 | Service | Port | Code |
 |---|---|---|
 | `frontend` | 3000 | `frontend/`, served by nginx, which passes `/api/` to the backend |
-| `backend` | 8000 | `backend/` |
+| `backend` | 8000 | `backend/`. The API is described at http://localhost:8000/docs |
 | `annotation` | 8100 | `annotation/` |
 
 Settings go in `.env` or in front of the command:
 
 | Name | Default | Meaning |
 |---|---|---|
-| `MOCK` | `1` | `1`: sample passages and stand-in search. `0`: the real indexes in `models/` |
-| `EXTRAS` | `--extra api` | Python packages in the image. Dense retrieval needs `--extra api --extra dense` |
+| `MOCK` | `0` | `0`: real search in all passages. `1`: stand-in search in the sample |
+| `EXTRAS` | `--extra api --extra dense` | Python packages in the backend image. `--extra api` leaves out PyTorch: a much smaller image, with only BM25 and Method A |
 | `ADMIN_PASSWORD` | empty | Admin page of the annotation tool, at least 12 characters |
+| `RAG_GENERATOR` | empty | Which model writes answers. Empty: a sentence from the top passage |
+
+Method B shows "Not ready yet" until its fine-tuned model exists.
 
 ## Without Docker
 
 ```bash
-MOCK=1 uv run uvicorn --factory backend.app:create_app --port 8000
+uv sync --extra api --extra dense
+uv run uvicorn --factory backend.app:create_app --port 8000            # needs the search data
 cd frontend && npm ci && npm run dev                                   # port 3000
 ADMIN_PASSWORD=... uv run uvicorn --factory annotation.app:create_app --port 8100
 ```
+
+## Answers written by a model (off)
+
+By default the answer is a sentence from the top passage. **Keep it that way until two people have
+scored the model's answers** (`results/bakeoff/sheet.tsv`). Nobody has checked yet whether they are
+right.
+
+To try Gemma 4 E2B, start a second program that runs the model:
+```bash
+RAG_GENERATOR=gemma4-e2b GGUF_DIR=~/projects/LipiSetu-shova/models/gguf \
+  docker compose --profile answers up -d --wait
+```
+- `GGUF_DIR` is the folder with `gemma-4-E2B_q4_0-it.gguf` (3.2 GB, from
+  https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf, licence Apache-2.0).
+- If the model is slow or fails, the demo shows a sentence from the top passage, as before.
+- To switch it off: `docker compose --profile answers down`, then start the demo normally.
 
 ## Annotation tool
 
