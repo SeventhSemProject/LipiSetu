@@ -1,5 +1,5 @@
 import { useContext, useState } from "react";
-import { analyze, ask, search } from "../api";
+import { analyze, ask, type Method, search } from "../api";
 import { LanguageContext, METHOD_NAMES, METHOD_NOTES, useLabels } from "../labels";
 import { AnswerView } from "../parts/AnswerView";
 import { PassageCard } from "../parts/PassageCard";
@@ -10,7 +10,7 @@ import { useLoad } from "../useLoad";
 
 type Go = (change: Partial<Place>) => void;
 
-function MethodPicker({ place, go }: { place: Place; go: Go }) {
+function MethodPicker({ place, go, loaded }: { place: Place; go: Go; loaded: Method[] }) {
   const labels = useLabels();
   const language = useContext(LanguageContext);
   return (
@@ -20,17 +20,20 @@ function MethodPicker({ place, go }: { place: Place; go: Go }) {
         {METHODS.map((method) => (
           <label
             key={method}
-            className="rounded-lg border border-line bg-white px-3 py-1.5 has-checked:border-dev has-checked:ring-1 has-checked:ring-dev has-focus-visible:outline-3 has-focus-visible:outline-amber-500"
+            className="rounded-lg border border-line bg-white px-3 py-1.5 has-checked:border-dev has-checked:ring-1 has-checked:ring-dev has-focus-visible:outline-3 has-focus-visible:outline-amber-500 has-disabled:bg-transparent has-disabled:text-soft"
           >
             <input
               type="radio"
               name="method"
               className="sr-only"
               checked={place.method === method}
+              disabled={!loaded.includes(method)}
               onChange={() => go({ method })}
             />
             <span className="font-semibold">{METHOD_NAMES[method]}</span>
-            <span className="block text-xs text-soft">{METHOD_NOTES[method][language]}</span>
+            <span className="block text-xs text-soft">
+              {loaded.includes(method) ? METHOD_NOTES[method][language] : labels.notReady}
+            </span>
           </label>
         ))}
       </div>
@@ -113,13 +116,13 @@ function Found({ query, method }: { query: string; method: Place["method"] }) {
   );
 }
 
-export function Search({ place, go }: { place: Place; go: Go }) {
+export function Search({ place, go, loaded }: { place: Place; go: Go; loaded: Method[] }) {
   const labels = useLabels();
   return (
     <>
       <h1 className="mb-4 text-2xl font-bold sm:text-3xl">{labels.tagline}</h1>
       <SearchBox query={place.query} onSearch={(query) => go({ query })} />
-      <MethodPicker place={place} go={go} />
+      <MethodPicker place={place} go={go} loaded={loaded} />
       {place.query && <Found query={place.query} method={place.method} />}
     </>
   );

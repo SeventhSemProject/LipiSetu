@@ -39,6 +39,10 @@ jobs:
         run: make demo-check-local
       - name: Demo in Docker
         if: hashFiles('docker-compose.yml') != ''
+        env:
+          # The full corpus and the indexes are not in git.
+          MOCK: "1"
+          EXTRAS: --extra api
         run: |
           docker compose up --build --detach --wait --wait-timeout 300
           make demo-check

@@ -84,6 +84,29 @@ def test_passage(client):
     assert client.get("/passage/none").status_code == 404
 
 
+def test_missing_data_stops_with_a_plain_message(monkeypatch):
+    def no_corpus(_mock):
+        raise FileNotFoundError("data/corpus/passages.jsonl")
+
+    monkeypatch.setenv("MOCK", "0")
+    with pytest.raises(SystemExit, match="make data index"):
+        create_app(no_corpus)
+
+
+def test_mock_is_only_used_when_asked_for(monkeypatch):
+    asked = []
+
+    def load(mock):
+        asked.append(mock)
+        return build_engine(mock=True)
+
+    monkeypatch.delenv("MOCK", raising=False)
+    create_app(load)
+    monkeypatch.setenv("MOCK", "1")
+    create_app(load)
+    assert asked == [False, True]
+
+
 def test_results_come_from_the_csv_files(tmp_path):
     def app():
         return TestClient(create_app(lambda _: build_engine(mock=True), tables=tmp_path))
