@@ -41,7 +41,7 @@ const en = {
   onlyHere: "only in this list",
   aboutTitle: "About LipiSetu",
   aboutText:
-    "Many people type Nepali in Roman letters, but Nepali Wikipedia is written in Devanagari. A search that compares letters finds nothing when the scripts differ. LipiSetu measures that gap and tests ways to close it.",
+    "Many people type Nepali in Roman letters, but Nepali Wikipedia is written in Devanagari. A search that compares letters misses pages when the scripts differ. LipiSetu measures that gap and tests ways to close it.",
   pipeline: "From question to answer",
   steps: [
     ["Question", "Any script"],
@@ -92,7 +92,7 @@ const ne: typeof en = {
   onlyHere: "यो सूचीमा मात्र",
   aboutTitle: "लिपि सेतुको परिचय",
   aboutText:
-    "धेरै मानिस नेपाली भाषा रोमन अक्षरमा टाइप गर्छन्, तर नेपाली विकिपिडिया देवनागरीमा लेखिएको छ। लिपि फरक भएपछि अक्षर मिलाउने खोजले केही भेट्टाउँदैन। लिपि सेतुले यो अन्तर नाप्छ र घटाउने तरिका जाँच्छ।",
+    "धेरै मानिस नेपाली भाषा रोमन अक्षरमा टाइप गर्छन्, तर नेपाली विकिपिडिया देवनागरीमा लेखिएको छ। लिपि फरक भएपछि अक्षर मिलाउने खोजले पृष्ठहरू छुटाउँछ। लिपि सेतुले यो अन्तर नाप्छ र घटाउने तरिका जाँच्छ।",
   pipeline: "प्रश्नदेखि उत्तरसम्म",
   steps: [
     ["प्रश्न", "जुनसुकै लिपि"],
