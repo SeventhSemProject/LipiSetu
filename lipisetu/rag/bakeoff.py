@@ -2,7 +2,7 @@
 
 python -m lipisetu.rag.bakeoff answer qwen3-4b      ask one generator (its server must be running)
 python -m lipisetu.rag.bakeoff sheet                make the scoring sheet, without model names
-python -m lipisetu.rag.bakeoff summary              after scoring: results/tables/generator_bakeoff.csv
+python -m lipisetu.rag.bakeoff summary              after scoring: write the table
 
 Every generator gets the same questions and the same five passages. Two people each fill in a copy
 of the sheet (sheet_<initials>.tsv) with 1 to 3 for:
@@ -95,7 +95,7 @@ def answer(name: str, device: str) -> None:
     times = [row["seconds"] for row in rows]
     late = sum(t > config.timeout_seconds for t in times)
     print(
-        f"median {np.median(times):.1f} s, {late}/{len(rows)} over the {config.timeout_seconds} s limit"
+        f"median {np.median(times):.1f} s, {late}/{len(rows)} over {config.timeout_seconds:.0f} s"
     )
 
 
