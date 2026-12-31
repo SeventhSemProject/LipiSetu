@@ -1,4 +1,4 @@
-# Answer generation. Owner: Shova. Read by lipisetu.rag.config.
+# Answer generation. Owner: Manish. Read by lipisetu.rag.config.
 
 # Name of a generator below, or null for sentences taken from the top passage.
 # People choose it after the comparison around 9 January (ADR 0005).

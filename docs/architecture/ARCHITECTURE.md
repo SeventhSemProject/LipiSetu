@@ -1,6 +1,6 @@
 # LipiSetu architecture
 
-*Owner: Manish. Last updated 30 December 2026.*
+*Owner: Bishesh. Last updated 31 December 2026 (owners only).*
 
 LipiSetu answers questions typed in Devanagari, Romanized Nepali or Nepali mixed with
 English, using Nepali Wikipedia. This document describes how the parts fit together.
@@ -158,13 +158,13 @@ flowchart LR
 
 | Module | What it does | Owner | State |
 |---|---|---|---|
-| `lipisetu/contracts` | File and API formats | Manish | Built |
+| `lipisetu/contracts` | File and API formats | Bishesh | Built |
 | `lipisetu/text` | Normalizer, word splitting, script tagging, Roman display text | Manish | Built |
 | `lipisetu/query` | Query processing and transliteration (Method A) | Manish | Built |
-| `lipisetu/pipeline` | Engine, mock retrieval, `make` stages | Manish | Built |
-| `lipisetu/data` | Corpus, romanization, noise, training pairs | Bishesh | Corpus in pull request 4, rest planned |
-| `lipisetu/retrieval` | BM25, dense, fusion | Shova | Planned |
-| `lipisetu/rag` | Generator and its fallback | Shova | Planned |
+| `lipisetu/pipeline` | Engine, mock retrieval, `make` stages | Bishesh | Built |
+| `lipisetu/data` | Corpus, romanization, noise, training pairs | Bishesh (training pairs: Shova, benchmark: Bhawana) | Corpus in pull request 4, rest planned |
+| `lipisetu/retrieval` | BM25, dense, fusion | Shova (BM25: Manish) | Planned |
+| `lipisetu/rag` | Generator and its fallback | Manish | Planned |
 | `lipisetu/eval` | Metrics, tests, leakage check, reports | Shova | Planned |
 | `backend`, `frontend`, `annotation`, `deploy` | API, web app, annotation tool, Docker | Bhawana | Planned |
 
@@ -181,7 +181,7 @@ flowchart LR
 | `Retriever.search(query: ProcessedQuery, k: int) -> list[Hit]` | Engine and evaluation |
 | `Answerer.answer(query: ProcessedQuery, passages) -> Answer` | Engine |
 | `lipisetu.retrieval.load_retrievers() -> dict[Method, Retriever]` *(planned, Shova)* | Engine |
-| `lipisetu.rag.load_answerer() -> Answerer` *(planned, Shova)* | Engine |
+| `lipisetu.rag.load_answerer() -> Answerer` *(planned, Manish)* | Engine |
 | `lipisetu.pipeline.engine.build_engine(mock=False) -> Engine` | Backend, `demo-check` |
 
 What each retriever reads from `ProcessedQuery`:
@@ -201,7 +201,7 @@ See [ADR 0008](adr/0008-two-level-normalizer.md).
 | `configs/app.yaml` | Passage files the engine loads |
 | `configs/query.yaml` | Transliteration model, `top_k`, `english_policy`, word-count weight |
 | `configs/retrieval.yaml` | Analyzers, encoder, fusion (starting values, Shova) |
-| `configs/rag.yaml` | Generator, passages per answer, timeout (starting values, Shova) |
+| `configs/rag.yaml` | Generator, passages per answer, timeout (starting values, Manish) |
 | `configs/noise.yaml` | Spelling-noise probabilities (planned, Bishesh) |
 
 ### Files
@@ -209,7 +209,7 @@ See [ADR 0008](adr/0008-two-level-normalizer.md).
 | Path | In git | Made by |
 |---|---|---|
 | `data/raw/`, `data/corpus/`, `data/train/` | No | `make data`, `make train-data` |
-| `data/samples/`, `data/benchmark/`, `data/lexicon/` | Yes | Bishesh, annotation tool |
+| `data/samples/`, `data/benchmark/`, `data/lexicon/` | Yes | Bishesh; benchmark: Bhawana, annotation tool |
 | `models/` | No | `make index` |
 | `results/` | Yes | `make eval`; `results/components/` by `scripts/text/` |
 
@@ -236,7 +236,7 @@ most laptops. Answer generation is reported separately and stops after 15 second
 | Transliteration model missing or offline | Roman words are searched as typed; `transliterator_ok` is false | Built |
 | Requested method not loaded | The engine uses the next one (C → A → BM25) and reports `method_used` | Built |
 | Generator fails | Best sentence from the top passage, `answer_type: extractive` | Built |
-| Generator is slow, or cites nothing | Same fallback, inside the answerer | Planned (Shova) |
+| Generator is slow, or cites nothing | Same fallback, inside the answerer | Planned (Manish) |
 | No passage matches | A fixed Nepali message, with no citations | Built |
 | No GPU for training | Method B uses the base e5 model, and the report says so | Planned |
 | A pipeline stage has no code yet | `make` names the missing file and its owner | Built |

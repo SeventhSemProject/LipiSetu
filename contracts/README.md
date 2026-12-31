@@ -42,4 +42,4 @@ The pydantic models enforce these too, so validate with them, not only with the 
 and is not project data.
 
 To change a contract, edit the models, run `make contracts`, bump `CONTRACTS_VERSION`, and add
-a line to `docs/architecture/CHANGELOG.md`. Only Manish changes contracts.
+a line to `docs/architecture/CHANGELOG.md`. Only Bishesh changes contracts.
