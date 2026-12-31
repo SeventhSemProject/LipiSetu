@@ -2,7 +2,7 @@
 
 Boxes on the [project map](README.md#the-parts): **7 and 8**. Read the [shared ideas](README.md) first.
 
-Bishesh explains **how all the parts fit together**, **where the data comes from**, and **how we know the system works**.
+Bishesh explains **how all the parts fit together**, **where the data comes from**, and **how we know the system works**. The RAG is built on top of this architecture.
 
 ## 1. Architecture: slow work first, fast work later
 

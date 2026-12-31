@@ -1,8 +1,8 @@
-# Barosh Manandhar: research and public data
+# Barosh Manandhar: Data Engineer (research and public data)
 
 Boxes on the [project map](README.md#the-parts): **9, 10 and 13**. Read the [shared ideas](README.md) first.
 
-Barosh explains **why this project is needed**, and **why some searches fail**.
+Barosh explains **why this project is needed**, and **why some searches fail**. Barosh studies the gap with Shova and works closely with Manish on the RAG.
 
 ## 1. Research gap
 
