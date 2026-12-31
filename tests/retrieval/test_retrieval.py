@@ -9,7 +9,7 @@ from lipisetu.query import QueryProcessor, load_query_config
 from lipisetu.retrieval import NotBuilt, load_retrievers
 from lipisetu.retrieval.analyzers import ANALYZERS, char_ngrams, fold_words, stem
 from lipisetu.retrieval.config import load_retrieval_config
-from lipisetu.retrieval.dense import DenseRetriever, embed_corpus
+from lipisetu.retrieval.dense import DenseIndex, DenseRetriever, embed_corpus
 from lipisetu.retrieval.loading import Library
 from lipisetu.retrieval.ranking import reciprocal_rank_fusion, top_hits
 
@@ -128,7 +128,9 @@ class FakeEncoder:
         return np.eye(len(PASSAGES), dtype=np.float32)[: len(texts)]
 
     def queries(self, texts):
-        return np.array([[0.1, 0.9, 0.2]], dtype=np.float32)
+        devanagari = "सागरमाथा" in texts[0]
+        vector = [0.9, 0.1, 0.2] if devanagari else [0.1, 0.9, 0.2]
+        return np.array([vector], dtype=np.float32)
 
 
 def test_dense_search_uses_cached_vectors(passages, config, process, tmp_path):
@@ -139,5 +141,9 @@ def test_dense_search_uses_cached_vectors(passages, config, process, tmp_path):
     embed_corpus(encoder, corpus, tmp_path / "vectors")
     assert encoder.encoded == len(PASSAGES)
 
-    retriever = DenseRetriever.load(encoder, tmp_path / "vectors")
-    assert [h.pid for h in retriever.search(process("nadi"), 10)] == ["p2", "p3", "p1"]
+    index = DenseIndex.load(encoder, tmp_path / "vectors")
+    query = process("sagarmatha")
+    typed = DenseRetriever(index, transliterated=False).search(query, 10)
+    transliterated = DenseRetriever(index, transliterated=True).search(query, 10)
+    assert [h.pid for h in typed] == ["p2", "p3", "p1"]
+    assert [h.pid for h in transliterated] == ["p1", "p3", "p2"]

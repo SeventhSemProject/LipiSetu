@@ -80,7 +80,7 @@ def embed_corpus(encoder: Encoder, corpus: Corpus, folder: Path) -> np.ndarray:
     return vectors
 
 
-class DenseRetriever:
+class DenseIndex:
     """Exact search by cosine similarity. 45,000 passages are too few to need an approximation."""
 
     def __init__(self, encoder: Encoder, vectors: np.ndarray, pids: Sequence[str]) -> None:
@@ -95,19 +95,42 @@ class DenseRetriever:
         self._index.add(vectors)
 
     @classmethod
-    def load(cls, encoder: Encoder, folder: Path) -> "DenseRetriever":
+    def load(cls, encoder: Encoder, folder: Path) -> "DenseIndex":
         pids = json.loads((folder / "pids.json").read_text(encoding="utf-8"))
         return cls(encoder, np.load(folder / "vectors.npy"), pids)
 
-    def _query_vector(self, text: str) -> np.ndarray:
-        # /search and then /ask, or dense and then fusion, need the same vector.
-        if text not in self._recent:
-            if len(self._recent) >= 4096:
-                self._recent.clear()
-            self._recent[text] = self._encoder.queries([text])
-        return self._recent[text]
+    def remember(self, texts: Sequence[str]) -> None:
+        """Encode queries in one batch, which is much faster than one by one."""
+        new = [t for t in dict.fromkeys(texts) if t not in self._recent]
+        if len(self._recent) + len(new) > max(4096, len(new)):
+            self._recent.clear()
+            new = list(dict.fromkeys(texts))
+        if new:
+            self._recent |= {
+                t: v[None, :] for t, v in zip(new, self._encoder.queries(new), strict=True)
+            }
+
+    def search_text(self, text: str, k: int) -> list[Hit]:
+        # /search and then /ask need the same vector, so recent ones are kept.
+        self.remember([text])
+        scores, found = self._index.search(self._recent[text], min(k, len(self._pids)))
+        return [Hit(self._pids[i], float(s)) for s, i in zip(scores[0], found[0], strict=True)]
+
+
+class DenseRetriever:
+    """transliterated=True encodes the best Devanagari version of the query, if there is one."""
+
+    def __init__(self, index: DenseIndex, transliterated: bool) -> None:
+        self._index = index
+        self._transliterated = transliterated
+
+    def _text(self, query: ProcessedQuery) -> str:
+        if self._transliterated and query.transliterations:
+            return query.transliterations[0]
+        return query.normalized
+
+    def prepare(self, queries: Sequence[ProcessedQuery]) -> None:
+        self._index.remember([self._text(q) for q in queries])
 
     def search(self, query: ProcessedQuery, k: int) -> list[Hit]:
-        vector = self._query_vector(query.normalized)
-        scores, found = self._index.search(vector, min(k, len(self._pids)))
-        return [Hit(self._pids[i], float(s)) for s, i in zip(scores[0], found[0], strict=True)]
+        return self._index.search_text(self._text(query), k)

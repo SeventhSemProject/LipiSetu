@@ -3,6 +3,7 @@
 import logging
 from functools import cached_property
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import yaml
 
@@ -14,6 +15,9 @@ from lipisetu.retrieval.bm25 import BM25Index, BM25Retriever
 from lipisetu.retrieval.config import RetrievalConfig, load_retrieval_config
 from lipisetu.retrieval.corpus import Corpus, file_fingerprint, load_corpus
 from lipisetu.retrieval.fusion import FusionRetriever
+
+if TYPE_CHECKING:
+    from lipisetu.retrieval.dense import DenseIndex
 
 log = logging.getLogger(__name__)
 
@@ -29,7 +33,7 @@ class Library:
         self.config = config or load_retrieval_config()
         self._passages = passages
         self._bm25: dict[tuple[str, tuple[str, ...]], BM25Index] = {}
-        self._dense: dict[str, Retriever] = {}
+        self._dense: dict[str, DenseIndex] = {}
         self._folded: dict[tuple[str, ...], list[list[str]]] = {}
 
     @cached_property
@@ -89,17 +93,16 @@ class Library:
                 self._bm25[key] = BM25Index.load(folder)
         return BM25Retriever(self._bm25[key], transliterated)
 
-    def dense(self, name: str) -> Retriever:
-        if name not in self._dense:
-            from lipisetu.retrieval.dense import DenseRetriever, Encoder
+    def dense(self, name: str, transliterated: bool = False) -> Retriever:
+        from lipisetu.retrieval.dense import DenseIndex, DenseRetriever, Encoder
 
+        if name not in self._dense:
             folder = self._dense_folder(name)
             if not (folder / "vectors.npy").exists():
                 raise NotBuilt(f"no {name} vectors for {self._passages}")
             dense = self.config.dense
-            encoder = Encoder(dense.models[name], dense.threads)
-            self._dense[name] = DenseRetriever.load(encoder, folder)
-        return self._dense[name]
+            self._dense[name] = DenseIndex.load(Encoder(dense.models[name], dense.threads), folder)
+        return DenseRetriever(self._dense[name], transliterated)
 
     def fuse(self, *retrievers: Retriever) -> Retriever:
         return FusionRetriever(retrievers, self.config.fusion.rrf_k, self.config.fusion.depth)
@@ -117,9 +120,14 @@ class Library:
             if dense.method_b is None:
                 raise NotBuilt("Method B has no fine-tuned model yet")
             return self.dense(dense.method_b)
-        return self.fuse(
-            self.bm25(analyzer, transliterated=True), self.dense(dense.method_b or dense.default)
+        # Method C. Until B is ready its place is taken by the base model, which cannot read
+        # Romanized Nepali, so that model gets the transliterated query.
+        second = (
+            self.dense(dense.method_b)
+            if dense.method_b
+            else self.dense(dense.default, transliterated=True)
         )
+        return self.fuse(self.bm25(analyzer, transliterated=True), second)
 
 
 def corpus_path() -> Path:
