@@ -2,6 +2,7 @@
 
 import os
 from pathlib import Path
+from typing import Any
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -17,6 +18,7 @@ class GeneratorConfig(BaseModel):
     url: str = Field(pattern=r"^https?://")
     model: str
     api_key_env: str | None = None
+    extra_body: dict[str, Any] = {}  # more fields for the request, for one server or model
 
 
 class RagConfig(BaseModel):

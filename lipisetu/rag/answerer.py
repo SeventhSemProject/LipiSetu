@@ -20,6 +20,9 @@ log = logging.getLogger(__name__)
 _DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
 _CITATION = re.compile(r"\s*\[\s*([0-9०-९]+(?:\s*[,،]\s*[0-9०-९]+)*)\s*\]")
 _THINKING = re.compile(r"<think>.*?(</think>|$)", re.S)
+# Models often say in their own words that the answer is missing: "दिइएका अनुच्छेदहरूमा ...
+# कुनै जानकारी छैन।" Only the first sentence counts.
+_NOT_FOUND = re.compile("दिइएका अनुच्छेद[^।]*(जानकारी छैन|उल्लेख छैन|भेटिएन|पाइएन)")
 _DEVANAGARI = re.compile("[\u0904-\u0939\u0958-\u0961]")
 _LATIN = re.compile("[A-Za-z]")
 _MIN_DEVANAGARI = 0.6
@@ -33,7 +36,7 @@ class Rejected(ValueError):
     """The reply breaks a rule, so it is not shown."""
 
 
-def parse_reply(reply: str, passages: Sequence[Passage]) -> Answer:
+def parse_reply(reply: str, pids: Sequence[str]) -> Answer:
     """Check a reply and write its citations as [1] [2]. Raises Rejected if it breaks a rule.
 
     Numbers of passages that were never shown are removed. A reply that says the answer is not in
@@ -42,13 +45,13 @@ def parse_reply(reply: str, passages: Sequence[Passage]) -> Answer:
     text = normalize(_THINKING.sub("", reply))
     if not text:
         raise Rejected("empty reply")
-    if fold(NOT_FOUND).rstrip("।") in fold(text):
+    if fold(NOT_FOUND).rstrip("।") in fold(text) or _NOT_FOUND.match(text):
         return Answer(NOT_FOUND, AnswerType.GENERATED, [])
     cited: dict[int, None] = {}
 
     def rewrite(match: re.Match[str]) -> str:
         numbers = [int(n) for n in re.findall(r"\d+", match[1].translate(_DIGITS))]
-        valid = [n for n in dict.fromkeys(numbers) if 1 <= n <= len(passages)]
+        valid = [n for n in dict.fromkeys(numbers) if 1 <= n <= len(pids)]
         cited.update(dict.fromkeys(valid))
         return "".join(f" [{n}]" for n in valid)
 
@@ -58,7 +61,7 @@ def parse_reply(reply: str, passages: Sequence[Passage]) -> Answer:
     nepali, latin = len(_DEVANAGARI.findall(text)), len(_LATIN.findall(text))
     if nepali == 0 or nepali / (nepali + latin) < _MIN_DEVANAGARI:
         raise Rejected("the reply is not in Devanagari")
-    return Answer(text, AnswerType.GENERATED, [passages[n - 1].pid for n in cited])
+    return Answer(text, AnswerType.GENERATED, [pids[n - 1] for n in cited])
 
 
 class GroundedAnswerer:
@@ -74,7 +77,7 @@ class GroundedAnswerer:
         start = time.perf_counter()
         try:
             messages = build_messages(query, shown, self._config.max_passage_chars)
-            return parse_reply(self._generator.complete(messages), shown)
+            return parse_reply(self._generator.complete(messages), [p.pid for p in shown])
         except Exception as exc:  # whatever goes wrong, the demo must still answer
             seconds = time.perf_counter() - start
             log.warning("extractive answer after %.1f s: %s: %s", seconds, type(exc).__name__, exc)

@@ -29,7 +29,7 @@ class ChatClient:
             "messages": list(messages),
             "temperature": 0,
             "max_tokens": self._max_tokens,
-        }
+        } | self._config.extra_body
         headers = {"Content-Type": "application/json"}
         if name := self._config.api_key_env:
             headers["Authorization"] = f"Bearer {os.environ[name]}"

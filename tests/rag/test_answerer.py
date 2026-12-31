@@ -55,10 +55,11 @@ class Reply:
         ("सगरमाथा नेपालमा छ [1] [7]।", "सगरमाथा नेपालमा छ [1]।", ["p1"]),
         ("<think>hmm</think>सगरमाथा नेपालमा छ [1]।", "सगरमाथा नेपालमा छ [1]।", ["p1"]),
         (NOT_FOUND + " [1]", NOT_FOUND, []),
+        ("दिइएका अनुच्छेदहरूमा उचाइको कुनै जानकारी छैन। [1]", NOT_FOUND, []),
     ],
 )
 def test_good_replies(reply, text, cited):
-    answer = parse_reply(reply, PASSAGES)
+    answer = parse_reply(reply, [p.pid for p in PASSAGES])
     assert (answer.text, answer.citations) == (text, cited)
     assert answer.answer_type is AnswerType.GENERATED
 
@@ -69,7 +70,7 @@ def test_good_replies(reply, text, cited):
 )
 def test_bad_replies_are_rejected(reply):
     with pytest.raises(Rejected):
-        parse_reply(reply, PASSAGES)
+        parse_reply(reply, [p.pid for p in PASSAGES])
 
 
 @pytest.mark.parametrize("reply", [OSError("no server"), TimeoutError(), "no citation"])
@@ -118,7 +119,8 @@ def server():
 
 def client(server, timeout):
     url = f"http://127.0.0.1:{server.server_port}/v1"
-    return ChatClient(GeneratorConfig(url=url, model="m"), timeout, 64)
+    extra = {"chat_template_kwargs": {"enable_thinking": False}}
+    return ChatClient(GeneratorConfig(url=url, model="m", extra_body=extra), timeout, 64)
 
 
 def test_client_talks_to_a_chat_server(server, query):
@@ -126,6 +128,7 @@ def test_client_talks_to_a_chat_server(server, query):
     assert answer.answer_type is AnswerType.GENERATED
     assert answer.citations == ["p1"]
     assert server.body["temperature"] == 0
+    assert server.body["chat_template_kwargs"] == {"enable_thinking": False}
 
 
 def test_a_slow_generator_is_given_up(server):

@@ -1,6 +1,7 @@
 """Compare answer generators on 20 development questions. People score the answers.
 
 python -m lipisetu.rag.bakeoff answer qwen3-4b      ask one generator (its server must be running)
+python -m lipisetu.rag.bakeoff speed                time per answer, without quality scores
 python -m lipisetu.rag.bakeoff sheet                make the scoring sheet, without model names
 python -m lipisetu.rag.bakeoff summary              after scoring: write the table
 
@@ -61,6 +62,15 @@ def questions() -> list[tuple[str, str, list[Passage]]]:
     return [(q.qid, q.text, [passage(p) for p in run[q.qid][:top_k]]) for q in chosen]
 
 
+def verdict(row: dict) -> str:
+    """What the demo would do with this reply, apart from the time limit."""
+    try:
+        parsed = parse_reply(row["reply"], row["pids"])
+    except Rejected as exc:
+        return f"rejected: {exc}"
+    return "answer" if parsed.citations else "not found"
+
+
 def answer(name: str, device: str) -> None:
     config = load_rag_config()
     client = ChatClient(config.generators[name], PATIENCE, config.max_answer_tokens)
@@ -70,11 +80,6 @@ def answer(name: str, device: str) -> None:
         start = time.perf_counter()
         reply = client.complete(messages)
         seconds = time.perf_counter() - start
-        try:
-            parse_reply(reply, passages)
-            problem = None
-        except Rejected as exc:
-            problem = str(exc)
         rows.append(
             {
                 "generator": name,
@@ -84,11 +89,10 @@ def answer(name: str, device: str) -> None:
                 "pids": [p.pid for p in passages],
                 "passages": [p.text for p in passages],
                 "reply": reply,
-                "rejected": problem,
                 "seconds": round(seconds, 2),
             }
         )
-        print(f"{qid}: {seconds:.1f} s {problem or 'ok'}", flush=True)
+        print(f"{qid}: {seconds:.1f} s, {verdict(rows[-1])}", flush=True)
     OUT.mkdir(parents=True, exist_ok=True)
     lines = [json.dumps(row, ensure_ascii=False) + "\n" for row in rows]
     (OUT / f"answers_{name}_{device}.jsonl").write_text("".join(lines), encoding="utf-8")
@@ -124,6 +128,24 @@ def sheet() -> None:
     print(f"{len(rows)} answers in {OUT / 'sheet.tsv'}. Scorers must not open key.json.")
 
 
+def speed() -> None:
+    """Time and usable replies. Needs no scores, and says nothing about quality."""
+    report, limit = {}, load_rag_config().timeout_seconds
+    for path in sorted(OUT.glob("answers_*.jsonl")):
+        rows = [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines()]
+        times = [row["seconds"] for row in rows]
+        verdicts = [verdict(row).split(":")[0] for row in rows]
+        report[path.stem.removeprefix("answers_")] = {
+            "questions": len(rows),
+            "median_seconds": round(float(np.median(times)), 1),
+            "max_seconds": round(max(times), 1),
+            f"within_{limit:.0f}_s": sum(t <= limit for t in times),
+        } | {v.replace(" ", "_"): verdicts.count(v) for v in ("answer", "not found", "rejected")}
+    text = json.dumps(report, indent=2) + "\n"
+    (ROOT / "results/components/generator_speed.json").write_text(text, encoding="utf-8")
+    print(text)
+
+
 def summary() -> None:
     sheets = sorted(OUT.glob("sheet_*.tsv"))
     if len(sheets) < 2:
@@ -150,7 +172,8 @@ def summary() -> None:
             times = [a["seconds"] for a in mine]
             row[f"median_seconds_{device}"] = round(float(np.median(times)), 1) if times else ""
         mine = [a for a in _answers() if a["generator"] == generator]
-        row["rejected"] = sum(a["rejected"] is not None for a in mine)
+        verdicts = [verdict(a).split(":")[0] for a in mine]
+        row |= {v.replace(" ", "_"): verdicts.count(v) for v in ("answer", "not found", "rejected")}
         rows.append(row)
     TABLE.parent.mkdir(parents=True, exist_ok=True)
     with TABLE.open("w", encoding="utf-8", newline="") as out:
@@ -168,13 +191,14 @@ def main() -> None:
     ask = commands.add_parser("answer")
     ask.add_argument("generator", choices=load_rag_config().generators)
     ask.add_argument("--device", choices=("cpu", "gpu"), default="cpu")
+    commands.add_parser("speed")
     commands.add_parser("sheet")
     commands.add_parser("summary")
     args = parser.parse_args()
     if args.command == "answer":
         answer(args.generator, args.device)
     else:
-        {"sheet": sheet, "summary": summary}[args.command]()
+        {"speed": speed, "sheet": sheet, "summary": summary}[args.command]()
 
 
 if __name__ == "__main__":

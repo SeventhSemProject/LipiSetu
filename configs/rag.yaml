@@ -17,8 +17,10 @@ generators:
     url: http://localhost:8080/v1
     model: Qwen3-4B-Instruct-2507-Q4_K_M
     api_key_env: null     # name of the environment variable that holds the key
-  # Not in the first plan. Added because it needs far fewer tokens per Nepali word.
+  # Not in the first plan. Fast enough without a GPU, see docs/eval/RESULTS.md.
   gemma4-e2b:
     url: http://localhost:8080/v1
     model: gemma-4-E2B_q4_0-it
     api_key_env: null
+    # Without this it writes its reasoning first, in English, and runs out of tokens.
+    extra_body: {chat_template_kwargs: {enable_thinking: false}}
