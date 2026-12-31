@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "TrainForm": {
+      "description": "Training text is never human-typed, so it has its own, smaller set of forms.",
+      "enum": [
+        "dev",
+        "rom_itrans",
+        "rom_uroman"
+      ],
+      "title": "TrainForm",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A line of train_pairs.jsonl. noise_ops lists the operations applied, in order.",
+  "properties": {
+    "query": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Query",
+      "type": "string"
+    },
+    "pos_pid": {
+      "pattern": "^\\S+$",
+      "title": "Pos Pid",
+      "type": "string"
+    },
+    "form": {
+      "$ref": "#/$defs/TrainForm"
+    },
+    "noise_ops": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Noise Ops",
+      "type": "array"
+    },
+    "origin": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Origin",
+      "type": "string"
+    }
+  },
+  "required": [
+    "query",
+    "pos_pid",
+    "form",
+    "noise_ops",
+    "origin"
+  ],
+  "title": "TrainPair",
+  "type": "object"
+}

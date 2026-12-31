@@ -1,0 +1,16 @@
+{
+  "detected_script": "romanized",
+  "normalized_query": "udaharan",
+  "transliterations": [
+    "उदाहरण"
+  ],
+  "results": [
+    {
+      "pid": "example-0",
+      "title": "उदाहरण",
+      "snippet": "यो ढाँचा देखाउनका लागि लेखिएको उदाहरण वाक्य हो।",
+      "score": 12.5,
+      "rank": 1
+    }
+  ]
+}

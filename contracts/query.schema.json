@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "QueryForm": {
+      "enum": [
+        "dev",
+        "rom_human",
+        "codemix",
+        "rom_itrans",
+        "rom_uroman"
+      ],
+      "title": "QueryForm",
+      "type": "string"
+    },
+    "QuerySource": {
+      "enum": [
+        "human",
+        "synthetic"
+      ],
+      "title": "QuerySource",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A line of queries.jsonl. writer_id is a pseudonym, or null for synthetic queries.",
+  "properties": {
+    "qid": {
+      "pattern": "^\\S+$",
+      "title": "Qid",
+      "type": "string"
+    },
+    "need_id": {
+      "pattern": "^\\S+$",
+      "title": "Need Id",
+      "type": "string"
+    },
+    "form": {
+      "$ref": "#/$defs/QueryForm"
+    },
+    "writer_id": {
+      "anyOf": [
+        {
+          "pattern": "^\\S+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Writer Id"
+    },
+    "text": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Text",
+      "type": "string"
+    },
+    "source": {
+      "$ref": "#/$defs/QuerySource"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "qid",
+    "need_id",
+    "form",
+    "writer_id",
+    "text",
+    "source",
+    "created_at"
+  ],
+  "title": "Query",
+  "type": "object"
+}

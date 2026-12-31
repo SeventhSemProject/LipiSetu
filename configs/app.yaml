@@ -1,0 +1,3 @@
+# Files the demo loads at startup. Owner: Manish.
+passages: data/corpus/passages.jsonl
+sample_passages: data/samples/passages.jsonl  # used in mock mode

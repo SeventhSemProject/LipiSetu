@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "`need_id 0 pid grade`. Keyed by need, so every form of a need shares its judgements.",
+  "properties": {
+    "need_id": {
+      "pattern": "^\\S+$",
+      "title": "Need Id",
+      "type": "string"
+    },
+    "pid": {
+      "pattern": "^\\S+$",
+      "title": "Pid",
+      "type": "string"
+    },
+    "grade": {
+      "maximum": 2,
+      "minimum": 0,
+      "title": "Grade",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "need_id",
+    "pid",
+    "grade"
+  ],
+  "title": "Qrel",
+  "type": "object"
+}

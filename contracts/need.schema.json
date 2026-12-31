@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A line of needs.jsonl.",
+  "properties": {
+    "need_id": {
+      "pattern": "^\\S+$",
+      "title": "Need Id",
+      "type": "string"
+    },
+    "description_np": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Description Np",
+      "type": "string"
+    },
+    "description_en": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Description En",
+      "type": "string"
+    },
+    "source_pid": {
+      "pattern": "^\\S+$",
+      "title": "Source Pid",
+      "type": "string"
+    },
+    "topic": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Topic",
+      "type": "string"
+    }
+  },
+  "required": [
+    "need_id",
+    "description_np",
+    "description_en",
+    "source_pid",
+    "topic"
+  ],
+  "title": "Need",
+  "type": "object"
+}
