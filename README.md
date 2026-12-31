@@ -36,4 +36,4 @@ them with `make setup data index` first. To try it without them, run
 annotation tool. Check a running demo with `make demo-check`.
 
 How the parts fit together: `docs/architecture/ARCHITECTURE.md`. File and API formats:
-`contracts/README.md`.
+`contracts/README.md`. The ideas behind each part, in simple words: `docs/learn/README.md`.
