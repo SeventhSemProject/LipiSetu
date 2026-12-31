@@ -59,6 +59,9 @@ h2 {
   font-weight: 600;
   margin: 0;
 }
+.passage h2 {
+  margin-top: 0;
+}
 .passage {
   max-height: 45vh;
   overflow-y: auto;
@@ -138,6 +141,8 @@ button:disabled {
   background: var(--page);
 }
 .grades button {
+  flex-basis: 5rem;
+  padding: 0.5rem 0.6rem;
   text-align: left;
   line-height: 1.35;
 }
@@ -145,9 +150,25 @@ progress {
   width: 100%;
   accent-color: var(--blue);
 }
+/* Stays in view above a phone keyboard. */
 #message {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 0.5rem 0;
   color: var(--red);
+  background: var(--page);
   font-weight: 600;
+}
+#message:empty {
+  display: none;
+}
+ul.card {
+  padding-left: 2rem;
+}
+li + li {
+  margin-top: 0.8rem;
 }
 table {
   border-collapse: collapse;

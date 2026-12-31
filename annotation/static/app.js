@@ -319,7 +319,7 @@ function judgingScreen(tasks, index = nextOpen(tasks, isJudged, -1) ?? 0) {
     if (["0", "1", "2"].includes(event.key)) choose(Number(event.key))();
     if (event.key === "ArrowLeft" && index > 0) judgingScreen(tasks, index - 1);
   };
-  document.getElementById("main").focus();
+  document.getElementById("main").focus({ preventScroll: true });
 }
 
 async function start() {

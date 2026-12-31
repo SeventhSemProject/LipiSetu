@@ -52,7 +52,14 @@ function peopleSection(people) {
         status(p),
         `${p.written} / ${p.to_write}`,
         `${p.judged} / ${p.to_judge}`,
-        button("New code", newCode(p.person_id), "quiet"),
+        button(
+          "New code",
+          (event) => {
+            const question = `Replace the code of ${p.person_id}? The old one stops working.`;
+            if (!p.has_code || confirm(question)) newCode(p.person_id)(event);
+          },
+          "quiet",
+        ),
       ]),
     ),
     el(

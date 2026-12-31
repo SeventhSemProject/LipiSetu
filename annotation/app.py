@@ -88,11 +88,11 @@ def wrong_script(form: str, text: str) -> str | None:
     """Why the text cannot be a query of this form, or None if it can."""
     devanagari, latin = _DEVANAGARI.search(text), _LATIN.search(text)
     if form == "dev" and not devanagari:
-        return "Write this one in Devanagari."
+        return "देवनागरीमा लेख्नुहोस्। / Write this one in Devanagari."
     if form == "rom_human" and (devanagari or not latin):
-        return "Write this one in Roman letters only."
+        return "रोमन अक्षरमा मात्र लेख्नुहोस्। / Use Roman letters only."
     if form == "codemix" and not latin:
-        return "Mix Nepali with English words."
+        return "अङ्ग्रेजी शब्द पनि मिसाउनुहोस्। / Mix in some English words."
     return None
 
 
@@ -185,7 +185,7 @@ def create_app() -> FastAPI:
     def login(body: Code, request: Request, response: Response) -> dict:
         token = store.login(body.code.strip().lower().replace("-", ""))
         if token is None:
-            raise HTTPException(401, "This code is not valid.")
+            raise HTTPException(401, "यो कोड मिलेन। / This code is not valid.")
         response.set_cookie(
             COOKIE,
             token,
@@ -231,7 +231,7 @@ def create_app() -> FastAPI:
         if body.status == "done":
             text = (body.text or "").strip()
             if not text:
-                raise HTTPException(422, "Write a query first.")
+                raise HTTPException(422, "पहिले खोज लेख्नुहोस्। / Write a search first.")
             if problem := wrong_script(body.form, text):
                 raise HTTPException(422, problem)
         if not store.write(person, body.need_id, body.form, body.status, text):
