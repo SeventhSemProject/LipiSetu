@@ -1,0 +1,17 @@
+% Font for Nepali words. report.lua marks each one.
+\usepackage{fontspec}
+\newfontfamily\nepalifont[Script=Devanagari,Scale=0.95]{Noto Serif Devanagari}
+\usepackage{pdflscape}
+\usepackage{etoolbox}
+\AtBeginEnvironment{longtable}{\small}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\emergencystretch}{3em}
+% Smaller title block, so the summary fits on one page.
+\usepackage{titling}
+\setlength{\droptitle}{-2.2cm}
+\pretitle{\begin{center}\LARGE}
+\posttitle{\end{center}\vspace{-0.6em}}
+\preauthor{\begin{center}}
+\postauthor{\end{center}\vspace{-0.9em}}
+\predate{\begin{center}}
+\postdate{\end{center}\vspace{-1em}}
