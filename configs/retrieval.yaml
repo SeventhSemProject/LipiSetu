@@ -1,11 +1,30 @@
-# Retrieval settings. Starting values from CLAUDE.md; Shova owns the final ones.
+# Retrieval settings. Owner: Shova. Read by lipisetu.retrieval.config.
+
+index_dir: models/index
+cache_dir: models/cache   # passage embeddings, one file per model and corpus
+
+# Methods the demo loads. Remove one to switch it off. A method that cannot be loaded (no index,
+# no PyTorch) is skipped with a warning, and the engine uses the next one.
+methods: [bm25, dense, A, B, C]
+
 bm25:
   analyzers: [raw, stem, char4]
-  default: raw
+  default: char4          # best on the development set, see docs/eval/RESULTS.md
+  k1: 1.5
+  b: 0.75
+
 dense:
-  model: intfloat/multilingual-e5-small
-  query_prefix: "query: "
-  passage_prefix: "passage: "
+  default: e5-small       # used by the dense method, and by C while Method B has no model
+  method_b: null          # name of a model below, once a person confirms the GPU run
+  threads: 8
+  models:
+    e5-small:
+      repo: intfloat/multilingual-e5-small
+      revision: 614241f622f53c4eeff9890bdc4f31cfecc418b3
+      query_prefix: "query: "
+      passage_prefix: "passage: "
+      max_tokens: 512
+
 fusion:
   rrf_k: 60
   depth: 100   # passages taken from each retriever before fusion
