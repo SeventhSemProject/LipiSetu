@@ -5,6 +5,7 @@
 !configs
 !lipisetu
 !backend
+!deploy/download_models.py
 !annotation
 !data/samples
 **/__pycache__

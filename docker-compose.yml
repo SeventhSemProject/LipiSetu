@@ -2,24 +2,26 @@
 #   web app          http://localhost:3000
 #   API              http://localhost:8000/docs
 #   annotation tool  http://localhost:8100   (admin page: set ADMIN_PASSWORD in .env)
+# How to start, stop and change settings: deploy/README.md
 name: lipisetu
-
-x-python: &python
-  build:
-    context: .
-    dockerfile: deploy/python.Dockerfile
-    args:
-      EXTRAS: ${EXTRAS:---extra api}
-  image: lipisetu-python
-  restart: unless-stopped
 
 services:
   backend:
-    <<: *python
+    build:
+      context: .
+      dockerfile: deploy/python.Dockerfile
+      target: backend
+      args:
+        EXTRAS: ${EXTRAS:---extra api --extra dense}
+    image: lipisetu-backend
+    restart: on-failure:2
     command: uvicorn --factory backend.app:create_app --host 0.0.0.0 --port 8000
     environment:
-      # 1: sample passages and stand-in search. 0: the real indexes from `make data index`.
-      MOCK: ${MOCK:-1}
+      # 0: real search in all passages. 1: a stand-in search in 500 sample passages.
+      MOCK: ${MOCK:-0}
+      # Empty: the answer is a sentence from the top passage. See deploy/README.md.
+      RAG_GENERATOR: ${RAG_GENERATOR:-}
+      GENERATOR_URL: ${GENERATOR_URL:-http://generator:8080/v1}
     ports: ["8000:8000"]
     volumes:
       - ./data/corpus:/app/data/corpus:ro
@@ -30,7 +32,8 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
-      start_period: 120s
+      # The first start reads about 0.9 GB, which is slow on a hard drive.
+      start_period: 240s
 
   frontend:
     build: frontend
@@ -46,7 +49,12 @@ services:
       retries: 5
 
   annotation:
-    <<: *python
+    build:
+      context: .
+      dockerfile: deploy/python.Dockerfile
+      target: annotation
+    image: lipisetu-annotation
+    restart: unless-stopped
     command: uvicorn --factory annotation.app:create_app --host 0.0.0.0 --port 8100
     environment:
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
@@ -59,6 +67,17 @@ services:
     healthcheck:
       <<: *health
       test: [CMD, python, -c, "import urllib.request as u; u.urlopen('http://localhost:8100/health')"]
+
+  # Only starts with `--profile answers`.
+  generator:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    profiles: [answers]
+    restart: unless-stopped
+    command: >-
+      --model /gguf/gemma-4-E2B_q4_0-it.gguf --host 0.0.0.0 --port 8080
+      --threads 8 --ctx-size 8192 --parallel 1
+    volumes:
+      - ${GGUF_DIR:-./models/gguf}:/gguf:ro
 
 volumes:
   annotation:

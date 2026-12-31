@@ -4,7 +4,7 @@ import { LABELS, type Language, LanguageContext } from "./labels";
 import { About } from "./pages/About";
 import { Compare } from "./pages/Compare";
 import { Search } from "./pages/Search";
-import { type Page, type Place, readPlace, writePlace } from "./text";
+import { METHODS, type Page, type Place, readPlace, writePlace } from "./text";
 import { useLoad } from "./useLoad";
 
 function usePlace(): [Place, (change: Partial<Place>) => void] {
@@ -64,7 +64,11 @@ export function App() {
           </p>
         )}
         <main className="pt-6">
-          {place.page === "search" && <Search place={place} go={go} />}
+          {place.page === "search" && <Search
+              place={place}
+              go={go}
+              loaded={server.state === "ready" ? server.value.methods : METHODS}
+            />}
           {place.page === "compare" && <Compare place={place} go={go} />}
           {place.page === "about" && <About />}
         </main>

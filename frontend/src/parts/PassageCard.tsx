@@ -47,7 +47,7 @@ export function PassageCard(props: {
         <h3 className="text-lg font-semibold" lang="ne">
           <Marked text={result.title} terms={terms} />
         </h3>
-        <span className="ml-auto shrink-0 text-sm text-soft">{note ?? result.score.toFixed(2)}</span>
+        <span className="ml-auto shrink-0 text-sm text-soft">{note ?? result.score.toPrecision(3)}</span>
       </div>
       <div className="mt-1">
         {open ? (

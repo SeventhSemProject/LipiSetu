@@ -12,6 +12,7 @@ const en = {
   placeholder: "Type a question",
   try: "Try",
   method: "Search method",
+  notReady: "Not ready yet",
   mock: "Demo mode: a simple stand-in search over a small sample of passages. Not our real results.",
   howRead: "How your question was read",
   spelledAs: "In Devanagari",
@@ -47,7 +48,7 @@ const en = {
     ["Question", "Any script"],
     ["Clean up", "Repair the encoding"],
     ["Tag each word", "Devanagari, Romanized or English"],
-    ["Search", "Method A: spell Roman words in Devanagari, then keyword search. Method B: compare meanings. Method C: join both lists"],
+    ["Search", "Method A: spell Roman words in Devanagari, then keyword search. Dense and Method B: compare meanings. Method C: join both kinds"],
     ["Answer", "In Nepali, with its sources"],
   ],
   results: "Evaluation results",
@@ -64,6 +65,7 @@ const ne: typeof en = {
   placeholder: "प्रश्न लेख्नुहोस्",
   try: "यी हेर्नुहोस्",
   method: "खोज्ने विधि",
+  notReady: "अझै तयार छैन",
   mock: "नमुना मोड: थोरै अनुच्छेदमा गरिएको साधारण खोज। यो हाम्रो वास्तविक नतिजा होइन।",
   howRead: "तपाईंको प्रश्न यसरी बुझियो",
   spelledAs: "देवनागरीमा",
@@ -98,7 +100,7 @@ const ne: typeof en = {
     ["प्रश्न", "जुनसुकै लिपि"],
     ["सफाइ", "अक्षरको इन्कोडिङ मिलाउने"],
     ["शब्द छुट्याउने", "देवनागरी, रोमन वा अङ्ग्रेजी"],
-    ["खोज", "विधि A: रोमन शब्दलाई देवनागरीमा बदलेर शब्द खोज्ने। विधि B: अर्थ दाँज्ने। विधि C: दुवै सूची जोड्ने"],
+    ["खोज", "विधि A: रोमन शब्दलाई देवनागरीमा बदलेर शब्द खोज्ने। Dense र विधि B: अर्थ दाँज्ने। विधि C: दुवै जोड्ने"],
     ["उत्तर", "नेपालीमा, स्रोतसहित"],
   ],
   results: "मूल्याङ्कनको नतिजा",
@@ -123,7 +125,7 @@ export const METHOD_NOTES: Record<Method, { en: string; ne: string }> = {
   dense: { en: "Meaning, base model", ne: "अर्थ, मूल मोडेल" },
   A: { en: "Transliterate, then keywords", ne: "लिप्यन्तरण, अनि शब्द" },
   B: { en: "Meaning, trained on both scripts", ne: "अर्थ, दुवै लिपिमा तालिम" },
-  C: { en: "A and B together", ne: "A र B सँगै" },
+  C: { en: "A joined with search by meaning", ne: "A र अर्थ खोज सँगै" },
 };
 
 export const SCRIPT_NAMES: Record<Script, { en: string; ne: string }> = {
