@@ -12,8 +12,8 @@ already there.
    cd ~/projects/LipiSetu-bhawana
    docker compose up -d --wait
    ```
-3. Wait until every line says `Healthy`. This takes about a minute, and longer after the PC was
-   restarted.
+3. Wait until every line says `Healthy`. This took half a minute when we tested it. It takes longer after
+   the PC was restarted.
 4. Open **http://localhost:3000** in your normal Windows browser (Chrome, Edge or Firefox).
 5. Keep the Ubuntu window open while you use the demo. Windows may stop Ubuntu when its last
    window closes.
@@ -100,7 +100,9 @@ RAG_GENERATOR=gemma4-e2b GGUF_DIR=~/projects/LipiSetu-shova/models/gguf \
 ```
 - `GGUF_DIR` is the folder with `gemma-4-E2B_q4_0-it.gguf` (3.2 GB, from
   https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf, licence Apache-2.0).
-- If the model is slow or fails, the demo shows a sentence from the top passage, as before.
+- In our test the first question took too long and got a sentence from the top passage instead. The
+  next two answers took 5 to 8 seconds.
+- If the model is slow (more than 15 seconds) or fails, the demo always falls back in that way.
 - To switch it off: `docker compose --profile answers down`, then start the demo normally.
 
 ## Annotation tool

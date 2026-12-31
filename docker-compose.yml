@@ -70,7 +70,8 @@ services:
 
   # Only starts with `--profile answers`.
   generator:
-    image: ghcr.io/ggml-org/llama.cpp:server
+    # The version we tested.
+    image: ghcr.io/ggml-org/llama.cpp@sha256:70418097fb0c345b461a32359a2ac0273e7bf455180037ee4ebc0952dbe220c2
     profiles: [answers]
     restart: unless-stopped
     command: >-
