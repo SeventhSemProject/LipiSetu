@@ -69,7 +69,39 @@ real test, and it will include the systems that lost.
 **For the paper:** the planned Method C is A + B. The demo version above is a different system. It is
 reported as `C-translit`, and `C` appears only when Method B has a confirmed model.
 
-SPEED
+## Speed on the team PC
+
+CPU only (16 threads).
+
+**Search**, all 44,490 passages, 100 development queries per method
+(`results/components/search_speed.json`). The limit is 2 seconds.
+
+| Method | Median | Slowest |
+|---|---|---|
+| BM25 | 8 ms | 14 ms |
+| A | 9 ms | 16 ms |
+| Dense | 22 ms | 35 ms |
+| C (demo version) | 32 ms | 66 ms |
+
+Starting the engine takes about 10 seconds. These times are for the engine alone, without the API
+and Docker.
+
+**Answers**, 20 development questions with the same five passages, 8 threads
+(`results/components/generator_speed.json`). After 15 seconds the demo shows a sentence from the
+top passage instead.
+
+| Generator (4-bit) | Median | Slowest | Within 15 s | Answer with citation | Says "not found" |
+|---|---|---|---|---|---|
+| Gemma 4 E2B | 3.4 s | 4.4 s | 20 of 20 | 18 | 2 |
+| Qwen3-4B-Instruct-2507 | 53.3 s | 99.2 s | 1 of 20 | 15 | 5 |
+
+- This says nothing about whether the answers are right. **Two people score them** with
+  `results/bakeoff/sheet.tsv`. Each question has its right passage somewhere in the collection, but not
+  always in the top five.
+- Gemma ran alone on the PC. Other work used the PC during part of the Qwen run, so Qwen's times are
+  somewhat too high. An earlier single question on a quiet PC also took 53 s.
+- Gemma must run with thinking switched off (`configs/rag.yaml`). Otherwise it reasons in English and
+  uses up its 256 tokens before it answers.
 
 ## How the benchmark will be scored
 
