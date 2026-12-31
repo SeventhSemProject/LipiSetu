@@ -14,10 +14,10 @@ The teacher can read everything in the hub.
 | Student page | Link |
 |---|---|
 | Barosh Manandhar | https://app.notion.com/p/4468a1b596818193b121f46e086b7a77 |
+| Bhawana Ojha | https://app.notion.com/p/4468a1b5968181538a6cff320d70c399 |
+| Shova Gelal | https://app.notion.com/p/4468a1b59681810d9949e4323126dbdd |
 | Manish Shahu | https://app.notion.com/p/4468a1b5968181d48b77fbd7cb770470 |
 | Bishesh Marasini | https://app.notion.com/p/4468a1b59681814a909cca139f104160 |
-| Shova Gelal | https://app.notion.com/p/4468a1b59681810d9949e4323126dbdd |
-| Bhawana Ojha | https://app.notion.com/p/4468a1b5968181538a6cff320d70c399 |
 
 ## Names that changed
 The role prompts use the old names. "LipiSetu Agent Work Board" is now **LipiSetu Work
