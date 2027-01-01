@@ -15,6 +15,7 @@ from lipisetu.query.config import ROOT
 
 PASSAGES = "data/corpus/passages.jsonl"
 WORD_COUNTS = "models/vocab/word_counts.tsv"
+CLEAN_PAIRS = "data/train/train_pairs_clean.jsonl"
 
 
 class Step(NamedTuple):
@@ -35,7 +36,13 @@ STAGES: dict[str, tuple[Step, ...]] = {
         Step("Bishesh", "lipisetu/pipeline/build_word_counts.py", (PASSAGES, WORD_COUNTS)),
         Step("Shova", "lipisetu/retrieval/build_index.py"),
     ),
-    "train-data": (Step("Shova", "scripts/data/build_train_pairs.py"),),
+    # The leakage check needs the development set, and the training script accepts only clean pairs.
+    "train-data": (
+        Step("Bishesh", "scripts/data/download_public.sh"),
+        Step("Shova", "scripts/data/build_train_pairs.py"),
+        Step("Shova", "lipisetu/eval/dev_set.py"),
+        Step("Shova", "lipisetu/eval/leakage_check.py", ("--clean", CLEAN_PAIRS)),
+    ),
     "baselines": (Step("Shova", "lipisetu/eval/run.py", ("baselines",)),),
     "methods": (Step("Shova", "lipisetu/eval/run.py", ("methods",)),),
     "eval": (Step("Shova", "lipisetu/eval/report.py"),),
