@@ -101,6 +101,26 @@ def test_sample_passages_work_with_every_method(processor):
         assert engine.search(SearchRequest(query=QUERIES[0], method=method)).response.results
 
 
+def test_every_stage_script_exists():
+    for stage in STAGES.values():
+        for step in stage:
+            assert (ROOT / step.script).is_file(), step.script
+
+
+def test_training_pairs_are_checked_for_leaks_last():
+    scripts = [step.script for step in STAGES["train-data"]]
+    built, dev_set, check = (
+        scripts.index(name)
+        for name in (
+            "scripts/data/build_train_pairs.py",
+            "lipisetu/eval/dev_set.py",
+            "lipisetu/eval/leakage_check.py",
+        )
+    )
+    assert built < dev_set < check == len(scripts) - 1
+    assert "--clean" in STAGES["train-data"][check].args
+
+
 def test_stage_commands():
     steps = [step for stage in STAGES.values() for step in stage]
     assert command(steps[0])[0] == "bash"

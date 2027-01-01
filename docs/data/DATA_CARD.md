@@ -94,8 +94,12 @@ Licence: CC-BY-4.0, following its sources.
 | Dropped | 3,048 contexts and 5,034 questions with foreign letters, repeated words or unusual length; 21 repeated queries |
 | Leakage guard | Articles behind any drafted or chosen need are left out (206 articles) |
 
-nepali_SQuAD is machine-translated, so some questions read badly. `lipisetu.eval.leakage_check`
-does not exist yet and **has not been run**. It must pass before training.
+nepali_SQuAD is machine-translated, so some questions read badly.
+
+**Leakage check:** `lipisetu.eval.leakage_check` found 406 leaking pairs, all from our own development
+set (`results/components/leakage.json`). `make train-data` drops them and writes the other 38,605 to
+`train_pairs_clean.jsonl`, the only file to train on. The test queries and judgements do not exist yet,
+so the check must run again when they do.
 
 ## Benchmark
 

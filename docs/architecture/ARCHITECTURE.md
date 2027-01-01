@@ -1,12 +1,13 @@
 # LipiSetu architecture
 
-*Owner: Bishesh. Last updated 31 December 2026 (owners only).*
+*Owner: Bishesh. Last updated 1 January 2027.*
 
 LipiSetu answers questions typed in Devanagari, Romanized Nepali or Nepali mixed with
 English, using Nepali Wikipedia. This document describes how the parts fit together.
 
 **Status words used here:** *built* means the code is in the repo and tested. *Planned*
-means it is agreed but does not exist yet.
+means it is agreed but does not exist yet. Two things are still planned: the trained Method B
+model, and the benchmark data that people write and judge.
 
 ## 1. Goals and limits
 
@@ -41,20 +42,26 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-  subgraph compose[Docker Compose, planned]
+  subgraph compose[Docker Compose]
     ui[Frontend<br/>React, Vite] --> api[Backend<br/>FastAPI]
     ann[Annotation tool<br/>SQLite]
   end
   api --> engine[Engine<br/>lipisetu.pipeline.engine]
   engine --> query[Query processor<br/>lipisetu.query]
-  engine --> ret[Retrievers<br/>lipisetu.retrieval, planned]
-  engine --> rag[Answers<br/>lipisetu.rag, planned]
+  engine --> ret[Retrievers<br/>lipisetu.retrieval]
+  engine --> rag[Answers<br/>lipisetu.rag]
   ret --> idx[(Indexes in models/)]
   engine --> pas[(passages.jsonl)]
   ann --> bench[(data/benchmark/)]
 ```
 
-The backend stays thin: it validates requests, calls the engine, and logs timings.
+The backend stays thin: it validates requests, calls the engine, and logs timings. Besides
+`/search`, `/ask`, `/passage/{pid}` and `/health`, it has `/analyze` (script of each word) and
+`/results` (tables for the about page).
+
+**Mock mode.** With `MOCK=1` the engine uses a simple stand-in search over the 500 sample
+passages, and `/health` says `"mock": true`. CI uses it, because the full corpus and the indexes
+are not in git. The default is real search.
 
 ## 4. The three lanes and the query path
 
@@ -68,10 +75,10 @@ flowchart LR
   p --> enc[e5 encoder] --> faiss[(FAISS index)]
 ```
 
-Built: everything up to `passages.jsonl` (in pull request 4) and `word_counts.tsv`.
-Planned: the BM25 and FAISS indexes.
+Built. `make data` ends at `passages.jsonl`, and `make index` does the rest. The e5 vectors are
+saved to disk, and the FAISS index is made from them in memory at startup.
 
-### Lane 2: training for Method B (planned)
+### Lane 2: training for Method B
 
 ```mermaid
 flowchart LR
@@ -81,9 +88,15 @@ flowchart LR
   dev --> pairs[(train_pairs.jsonl)]
   rom --> pairs
   pairs --> leak{Leakage check}
-  leak -->|fails| stop[Stop]
-  leak -->|passes| ft[Fine-tune multilingual-e5-small<br/>run by a person on a GPU] --> hub[(Hugging Face Hub)]
+  leak -->|drop pairs that leak| clean[(train_pairs_clean.jsonl)]
+  clean --> ft[Fine-tune multilingual-e5-small<br/>run by a person on a GPU] --> hub[(Hugging Face Hub)]
 ```
+
+Built: the pairs, the leakage check and the training script. `make train-data` runs everything up to
+the clean file, and also makes the development set. The training script runs the check again and stops
+if any pair leaks.
+Planned: the training run itself. A person must do it, and until they confirm it there is no Method B
+model or result.
 
 ### Lane 3: a query
 
@@ -92,16 +105,23 @@ flowchart LR
   q[Query as typed] --> n[normalize] --> s[Tag each word:<br/>Devanagari, Romanized, English]
   s -->|Romanized, and English by policy| x[IndicXlit<br/>top-k spellings] --> a[A: BM25]
   s -->|Devanagari words| a
-  n --> b[B: fine-tuned encoder<br/>and FAISS]
+  n --> b[B: fine-tuned encoder<br/>and FAISS, no model yet]
   a --> c[C: rank fusion<br/>k = 60]
   b --> c
   c --> r[Top passages] --> g[Generator, or a sentence<br/>from the top passage] --> out[Devanagari answer<br/>with citations]
 ```
 
-Built: query processing. Planned: A's BM25 index, B, C and the generator. Until then the
-engine uses a mock retriever.
+Built: everything except Method B's model. Three points differ from the plan, until people decide
+or train:
+- **Method C in the demo** is A plus the base e5-small model on the *transliterated* query. Results
+  call it `C-translit`. The name `C` is kept for A plus B. On the development set, fusing A with
+  e5-small on the *typed* query made Romanized search worse (`docs/eval/RESULTS.md`).
+- **BM25 uses 4-character pieces** by default, also chosen on the development set.
+- **No generator is switched on.** The answer is a sentence from the top passage, marked
+  `extractive`. A generator can be switched on in `configs/rag.yaml`
+  ([ADR 0005](adr/0005-generator.md)).
 
-### Evaluation lane (planned)
+### Evaluation lane
 
 ```mermaid
 flowchart LR
@@ -109,6 +129,10 @@ flowchart LR
   qrels[(qrels.tsv)] --> m
   m --> st[Randomization tests,<br/>Holm correction, bootstrap CIs] --> t[Script gap, proxy difference,<br/>recovery] --> tab[(results/tables)]
 ```
+
+Built, and used so far only on the development set (synthetic queries, `results/dev/`).
+`make baselines`, `make methods` and `make eval` stop with a message until `data/benchmark/` holds
+the queries and judgements.
 
 ### One `/ask` request, step by step
 
@@ -139,6 +163,8 @@ sequenceDiagram
 
 ### Where the data comes from
 
+The scripts and the annotation tool are built. So far only the passages and 206 draft needs exist.
+
 ```mermaid
 flowchart LR
   dump[(Wikipedia dump)] --> pas[(passages.jsonl)]
@@ -162,11 +188,11 @@ flowchart LR
 | `lipisetu/text` | Normalizer, word splitting, script tagging, Roman display text | Manish | Built |
 | `lipisetu/query` | Query processing and transliteration (Method A) | Manish | Built |
 | `lipisetu/pipeline` | Engine, mock retrieval, `make` stages | Bishesh | Built |
-| `lipisetu/data` | Corpus, romanization, noise, training pairs | Bishesh (training pairs: Shova, benchmark: Bhawana) | Corpus in pull request 4, rest planned |
-| `lipisetu/retrieval` | BM25, dense, fusion | Shova (BM25: Manish) | Planned |
-| `lipisetu/rag` | Generator and its fallback | Manish | Planned |
-| `lipisetu/eval` | Metrics, tests, leakage check, reports | Shova | Planned |
-| `backend`, `frontend`, `annotation`, `deploy` | API, web app, annotation tool, Docker | Bhawana | Planned |
+| `lipisetu/data` | Corpus, romanization, noise, training pairs | Bishesh (training pairs: Shova, benchmark: Bhawana) | Built |
+| `lipisetu/retrieval` | BM25, dense, fusion | Shova (BM25: Manish) | Built, except Method B's model |
+| `lipisetu/rag` | Generator and its fallback | Manish | Built, generator off by default |
+| `lipisetu/eval` | Development set, metrics, tests, leakage check, reports | Shova | Built |
+| `backend`, `frontend`, `annotation`, `deploy` | API, web app, annotation tool, Docker | Bhawana | Built. The annotation tool is not online yet |
 
 ## 6. Interfaces
 
@@ -180,8 +206,8 @@ flowchart LR
 | `lipisetu.query.process(query) -> ProcessedQuery` | Engine and evaluation |
 | `Retriever.search(query: ProcessedQuery, k: int) -> list[Hit]` | Engine and evaluation |
 | `Answerer.answer(query: ProcessedQuery, passages) -> Answer` | Engine |
-| `lipisetu.retrieval.load_retrievers() -> dict[Method, Retriever]` *(planned, Shova)* | Engine |
-| `lipisetu.rag.load_answerer() -> Answerer` *(planned, Manish)* | Engine |
+| `lipisetu.retrieval.load_retrievers() -> dict[Method, Retriever]` | Engine |
+| `lipisetu.rag.load_answerer() -> Answerer` | Engine |
 | `lipisetu.pipeline.engine.build_engine(mock=False) -> Engine` | Backend, `demo-check` |
 
 What each retriever reads from `ProcessedQuery`:
@@ -200,15 +226,15 @@ See [ADR 0008](adr/0008-two-level-normalizer.md).
 |---|---|
 | `configs/app.yaml` | Passage files the engine loads |
 | `configs/query.yaml` | Transliteration model, `top_k`, `english_policy`, word-count weight |
-| `configs/retrieval.yaml` | Analyzers, encoder, fusion (starting values, Shova) |
-| `configs/rag.yaml` | Generator, passages per answer, timeout (starting values, Manish) |
-| `configs/noise.yaml` | Spelling-noise probabilities (planned, Bishesh) |
+| `configs/retrieval.yaml` | Methods to load, analyzers, encoder, fusion (Shova) |
+| `configs/rag.yaml` | Generator, passages per answer, timeout (Manish) |
+| `configs/noise.yaml` | Spelling-noise probabilities |
 
 ### Files
 
 | Path | In git | Made by |
 |---|---|---|
-| `data/raw/`, `data/corpus/`, `data/train/` | No | `make data`, `make train-data` |
+| `data/raw/`, `data/corpus/`, `data/train/`, `data/dev/` | No | `make data`, `make train-data` |
 | `data/samples/`, `data/benchmark/`, `data/lexicon/` | Yes | Bishesh; benchmark: Bhawana, annotation tool |
 | `models/` | No | `make index` |
 | `results/` | Yes | `make eval`; `results/components/` by `scripts/text/` |
@@ -221,13 +247,23 @@ See [ADR 0008](adr/0008-two-level-normalizer.md).
 |---|---|---|
 | Normalize and tag | 10 ms | Under 3 ms on example queries |
 | Transliterate 8 new words | 100 ms | 17.8 ms median, 22.0 ms p95 (`results/components/transliteration.json`) |
-| BM25 | 200 ms | Not measured |
-| Encode the query and search FAISS | 500 ms | Not measured |
-| Fusion, snippets, JSON | 100 ms | Not measured |
+| BM25 | 200 ms | See below |
+| Encode the query and search FAISS | 500 ms | See below |
+| Fusion, snippets, JSON | 100 ms | See below |
 | Spare | about 1 s | |
 
-Measurements are from the development PC (Intel i7-11700K, 4 threads), which is faster than
-most laptops. Answer generation is reported separately and stops after 15 seconds.
+Whole searches over all 44,490 passages, 100 development queries per method:
+
+| Method | Engine alone, median | Engine alone, slowest | In Docker, slowest |
+|---|---|---|---|
+| BM25 | 8.4 ms | 13.5 ms | 15.1 ms |
+| A | 8.8 ms | 15.5 ms | 18.5 ms |
+| Dense | 22.1 ms | 34.5 ms | 32.3 ms |
+| C (demo version) | 31.5 ms | 66.2 ms | 64.7 ms |
+
+Sources: `results/components/search_speed.json` and `docker_speed.json`. All measurements are from
+the development PC (Intel i7-11700K), which is faster than most laptops. Answer generation is
+reported separately and stops after 15 seconds.
 
 ## 8. When something fails
 
@@ -236,9 +272,10 @@ most laptops. Answer generation is reported separately and stops after 15 second
 | Transliteration model missing or offline | Roman words are searched as typed; `transliterator_ok` is false | Built |
 | Requested method not loaded | The engine uses the next one (C → A → BM25) and reports `method_used` | Built |
 | Generator fails | Best sentence from the top passage, `answer_type: extractive` | Built |
-| Generator is slow, or cites nothing | Same fallback, inside the answerer | Planned (Manish) |
+| Generator is slow, cites nothing, or does not write Nepali | Same fallback, inside the answerer | Built |
+| Passages or indexes are missing | The backend stops with a message that says what to copy or build | Built |
 | No passage matches | A fixed Nepali message, with no citations | Built |
-| No GPU for training | Method B uses the base e5 model, and the report says so | Planned |
+| No GPU run for Method B | Method B is not offered. A request for it gets dense search, and `method_used` says so | Built |
 | A pipeline stage has no code yet | `make` names the missing file and its owner | Built |
 
 The fallback order is only for the demo. The evaluation calls each retriever directly, so a
@@ -252,8 +289,8 @@ result is never reported under the wrong method.
 | Transliteration | 4,101 Aksharantar Nepali test words | Right word first 71.5%, in the top 3 85.2% |
 
 Sources: `results/components/script_id.json` and `results/components/transliteration.json`.
-These are single-word tests on public data. They say nothing yet about search quality on
-queries typed by people.
+These are single-word tests on public data. Search scores on the synthetic development set are in
+`docs/eval/RESULTS.md`. Neither says how well search works on queries typed by people.
 
 ## 10. Decisions
 
