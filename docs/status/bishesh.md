@@ -1,4 +1,31 @@
-# Status: Bishesh (data)
+# Status: Bishesh (architecture, pipeline, data)
+
+## 1 January 2027
+
+**Done**
+- `docs/architecture/ARCHITECTURE.md` now matches the code on `main`. It still called search, answers,
+  evaluation, the web app and Docker "planned".
+- `make train-data` also downloads the public data, makes the development set and drops leaking pairs
+  (issue 18).
+- Data card and decision record 0005: brought up to date.
+- Checked `main` from a fresh clone: see the pull request for the results.
+
+**Contracts:** no change. Still version 0.1.0.
+
+**Blocked**
+- `make all` stops at `baselines` until people have written the queries.
+- A fresh clone runs the demo only with `MOCK=1`. Real search needs `make data index`, or a copy of
+  `data/corpus/` and `models/`.
+
+**Needs a person**
+1. Choose 100-150 needs from `data/benchmark/needs_draft.jsonl` (due 3-4 January).
+2. Write the 30 acceptance queries (due 2 January).
+3. Put the annotation tool online (due 4 January, `docs/status/bhawana.md`).
+4. Turn on branch protection for `main`.
+5. Decide where the corpus and indexes may be published, so a new machine can download them.
+
+**Next**
+- A download step for the corpus and indexes, once the place is chosen.
 
 ## 30 December 2026
 
